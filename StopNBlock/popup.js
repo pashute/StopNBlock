@@ -17,6 +17,7 @@ const removeKeyButton = document.getElementById("removeKey");
 const reloadButton = document.getElementById("reloadButton");
 const storeToggle = document.getElementById("storeToggle");
 const listButton = document.getElementById("listButton");
+const foldMark = document.getElementById("foldMark");
 const listArea = document.getElementById("listArea");
 const clearListButton = document.getElementById("clearList");
 const exportButton = document.getElementById("exportList");
@@ -180,6 +181,7 @@ storeToggle.addEventListener("change", async () => {
 
 listButton.addEventListener("click", async () => {
   listArea.hidden = !listArea.hidden;
+  foldMark.textContent = listArea.hidden ? "v" : "^";
   if (!listArea.hidden) await refresh();
 });
 

@@ -61,7 +61,7 @@ chrome.commands.onCommand.addListener((command) => {
   })().catch((error) => logError("the keyboard shortcut failed", error));
 });
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-2.5-flash-lite";
 const SUMMARY_TIMEOUT_MS = 15000;
 const LIST_SIZE = 10;
 

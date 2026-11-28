@@ -32,6 +32,12 @@
     .led { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
     .led.on { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
     #listArea { overflow-x: auto; }
+    .aiRow { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .thin { width: auto; padding: 2px 8px; font-size: 11px; margin-top: 0; background: transparent;
+      color: var(--fg); border: 1px solid var(--muted); }
+    .foldBtn { display: flex; justify-content: space-between; align-items: center; }
+    .listActions { display: flex; gap: 6px; margin-top: 6px; }
+    .listActions button { flex: 1; margin-top: 0; }
     table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 11px; }
     th, td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--muted); vertical-align: top; }
   </style>
@@ -57,18 +63,22 @@
       <button id="saveKey">Save key</button>
     </div>
     <div class="note" id="keyStatus"></div>
-    <label class="check"><input type="checkbox" id="useAiToggle" disabled> Use AI (15 sec)</label>
-    <button class="secondary" id="removeKey" hidden>Remove key (debug)</button>
+    <div class="aiRow">
+      <label class="check"><input type="checkbox" id="useAiToggle" disabled> Use AI (15 sec)</label>
+      <button class="secondary thin" id="removeKey" hidden>Remove key</button>
+    </div>
   </div>
 
   <div class="section">
     <label><input type="checkbox" id="storeToggle"> Store in list</label>
-    <button class="secondary" id="listButton">Blocked advertisements list</button>
+    <button class="secondary foldBtn" id="listButton"><span>Blocked advertisements list</span><span id="foldMark">v</span></button>
     <div class="note">Privacy: List is on local storage, not shared with anyone.</div>
     <div id="listArea" hidden>
-      <button class="secondary" id="clearList">Clear</button>
+      <div class="listActions">
+        <button class="secondary" id="clearList">Clear</button>
+        <button class="secondary" id="exportList">Export list</button>
+      </div>
       <table id="list"></table>
-      <button class="secondary" id="exportList">Export list</button>
     </div>
   </div>
 

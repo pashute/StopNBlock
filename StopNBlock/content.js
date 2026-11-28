@@ -185,9 +185,8 @@
 
       await delay(2000);
       step = "step8";
-      const adStillPlaying = [...document.querySelectorAll(
-        '.ytp-ad-button-icon, [aria-label*="My Ad Center" i], [aria-label*="Why this ad" i]'
-      )].some(visible);
+      // The player carries the "ad-showing" class only while an ad is playing.
+      const adStillPlaying = document.querySelector("#movie_player.ad-showing") !== null;
       // log("DEBUG", "[step8] ad info button still visible after 2s?", adStillPlaying);
       if (adStillPlaying) {
         // Leave the video paused; the catch block reports the failure.
@@ -250,7 +249,7 @@
         location = rowValue("Location");
         log("IMPORTANT", `Advertiser: ${advertiser}. Location: ${location ?? "unknown"}.`);
       } else if (watching) {
-        log("IMPORTANT", "Summary: (problem retrieving)");
+        // log("DEBUG", "Summary: (problem retrieving)");
       }
 
       log("IMPORTANT", `v${APP_VERSION}  Block called.`);
@@ -268,8 +267,8 @@
           if (answer?.summary) {
             log("IMPORTANT", `Summary: ${answer.summary}`);
           } else if (answer?.error) {
-            log("WARN", "Step: Advertiser ai summary. Msg: AI summary missing. AI timed out.", answer.error);
-            log("IMPORTANT", "Summary: (problem retrieving)");
+            log("WARN", "Step: Advertiser ai summary. Msg: AI summary missing. AI timed out (limit 15 s).", answer.error);
+            // log("DEBUG", "Summary: (problem retrieving)");
           }
         });
       }
