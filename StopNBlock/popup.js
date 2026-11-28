@@ -147,13 +147,14 @@ saveKeyButton.addEventListener("click", async () => {
     return;
   }
   await chrome.storage.local.set({ geminiKey: key, useAi: true });
+  await chrome.storage.local.remove("geminiModel");
   keyInput.value = "";
   keyForm.hidden = true;
   await refresh();
 });
 
 removeKeyButton.addEventListener("click", async () => {
-  await chrome.storage.local.remove("geminiKey");
+  await chrome.storage.local.remove(["geminiKey", "geminiModel"]);
   await chrome.storage.local.set({ useAi: false });
   await refresh();
 });

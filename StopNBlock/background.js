@@ -61,7 +61,6 @@ chrome.commands.onCommand.addListener((command) => {
   })().catch((error) => logError("the keyboard shortcut failed", error));
 });
 
-const GEMINI_MODEL = "gemini-2.5-flash-lite";
 const SUMMARY_TIMEOUT_MS = 15000;
 const LIST_SIZE = 10;
 
@@ -70,10 +69,28 @@ async function hasStorage() {
   return chrome.permissions.contains({ permissions: ["storage"] });
 }
 
+// Asks Gemini which models this key can use and picks a Flash model (Flash-Lite first).
+async function findModel(key, signal) {
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+    headers: { "x-goog-api-key": key },
+    signal
+  });
+  if (!response.ok) throw new Error(`model list answered HTTP ${response.status}`);
+  const data = await response.json();
+  const usable = (data.models || [])
+    .filter((model) => model.supportedGenerationMethods?.includes("generateContent"))
+    .map((model) => model.name.replace(/^models\//, ""))
+    .filter((name) => /^gemini-.*flash/.test(name) && !/preview|exp|image|tts|live|thinking/.test(name));
+  const pick = usable.find((name) => name.includes("flash-lite")) || usable[0];
+  if (!pick) throw new Error("no Flash model is available for this key");
+  return pick;
+}
+
 // Telegraphic headline from everything we know about the ad. Returns null when AI is off or there is no key.
 async function summarize(details) {
   if (!(await hasStorage())) return { summary: null };
-  const { geminiKey, useAi = true } = await chrome.storage.local.get(["geminiKey", "useAi"]);
+  const { geminiKey, useAi = true, geminiModel } =
+    await chrome.storage.local.get(["geminiKey", "useAi", "geminiModel"]);
   if (!geminiKey || !useAi) return { summary: null };
 
   const facts = [
@@ -87,8 +104,10 @@ async function summarize(details) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
   try {
+    const model = geminiModel || await findModel(geminiKey, controller.signal);
+    if (!geminiModel) await chrome.storage.local.set({ geminiModel: model });
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
@@ -104,7 +123,11 @@ async function summarize(details) {
         signal: controller.signal
       }
     );
-    if (!response.ok) return { summary: null, error: `Gemini answered HTTP ${response.status}` };
+    if (!response.ok) {
+      // A model that is gone or refused is forgotten, so the next run looks again.
+      if (response.status === 404) await chrome.storage.local.remove("geminiModel");
+      return { summary: null, error: `Gemini answered HTTP ${response.status}` };
+    }
     const data = await response.json();
     return { summary: data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null };
   } catch (error) {
