@@ -5,12 +5,13 @@
   if (globalThis.logger) return;
 
   const APP_NAME = "StopNBlock";
-  const APP_VERSION = "1.0.13"; // manifest.json must carry the same number (Chrome requires it there)
-  // Which severities print (IMPORTANT always prints):
-  //   "ERROR" = IMPORTANT + ERROR
-  //   "WARN"  = IMPORTANT + ERROR + WARN
-  //   "DEBUG" = IMPORTANT + ERROR + WARN + DEBUG
-  const LOG_LEVEL = "WARN";
+  const APP_VERSION = "1.0.14"; // manifest.json must carry the same number (Chrome requires it there)
+  // Log levels. IMPORTANT always prints. Set LOG_LEVEL to one of:
+  //   LogLevel.Error = IMPORTANT + ERROR
+  //   LogLevel.Warn  = IMPORTANT + ERROR + WARN
+  //   LogLevel.Debug = IMPORTANT + ERROR + WARN + DEBUG
+  const LogLevel = Object.freeze({ Error: "ERROR", Warn: "WARN", Debug: "DEBUG" });
+  const LOG_LEVEL = LogLevel.Debug;
 
   const RANK = { ERROR: 1, WARN: 2, DEBUG: 3 };
 
@@ -53,5 +54,5 @@
     console.log("--- end of error message ---");
   }
 
-  globalThis.logger = { APP_NAME, APP_VERSION, LOG_LEVEL, log, logError };
+  globalThis.logger = { APP_NAME, APP_VERSION, LogLevel, LOG_LEVEL, log, logError };
 })();

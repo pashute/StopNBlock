@@ -65,6 +65,24 @@
     )].filter(visible).map((element) => element.textContent.trim()).filter(Boolean);
   }
 
+  // Ad headline, short description and website, read from the YouTube player's ad overlay.
+  // Lines such as "Ad", "Skip" and the countdown are dropped. The site comes from a link, if there is one.
+  function adOverlay() {
+    const container = document.querySelector(".ytp-ad-player-overlay-layout, .ytp-ad-player-overlay") || document;
+    const lines = (container.innerText || "").split("\n").map((line) => line.trim())
+      .filter((line) => line && !/^(ad|sponsored|advertisement|visit site|skip)$/i.test(line) && !/^\d+:\d+/.test(line));
+    const links = [...container.querySelectorAll("a[href]")];
+    const siteLink = links.find((link) => /visit|site/i.test(link.textContent || "")) ||
+      links.find((link) => /^https?:/.test(link.href) && !/youtube\.com/i.test(link.href));
+    let site = null;
+    try {
+      site = siteLink ? new URL(siteLink.href).hostname : null;
+    } catch {
+      site = null;
+    }
+    return { headline: lines[0] ?? null, description: lines[1] ?? null, site };
+  }
+
   // Start of the visible text of the About this ad / Ad Center frame.
   function pageSummary() {
     return (document.body?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 300);
@@ -147,6 +165,9 @@
         "the ad information button"
       );
       log("DEBUG", `[step2] ad text on page: ${JSON.stringify(adText())}`);
+      const adInfo = adOverlay();
+      log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
+      chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
       // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();
 
@@ -225,19 +246,9 @@
       }
 
       let location = null;
-      let summary = null;
       if (advertiser) {
         location = rowValue("Location");
         log("IMPORTANT", `Advertiser: ${advertiser}. Location: ${location ?? "unknown"}.`);
-        const answer = await chrome.runtime.sendMessage({ source: "stopnblock", type: "summarize", advertiser })
-          .catch(() => null);
-        summary = answer?.summary ?? null;
-        if (summary) {
-          log("IMPORTANT", `Summary: ${summary}`);
-        } else if (answer?.error) {
-          log("WARN", "Step: Advertiser ai summary. Msg: AI summary missing. AI timed out.", answer.error);
-          log("IMPORTANT", "Summary: (problem retrieving)");
-        }
       } else if (watching) {
         log("IMPORTANT", "Summary: (problem retrieving)");
       }
@@ -248,10 +259,19 @@
         : "Settings: unknown");
       // log("DEBUG", "[step3] Block button found, clicking", describe(block));
       block.click();
-      if (advertiser && state?.storedList) {
-        await chrome.runtime.sendMessage({
-          source: "stopnblock", type: "remember", details: { advertiser, location, summary }
-        }).catch(() => null);
+      if (advertiser) {
+        // Runs in the background, in parallel with the rest of the flow.
+        const pendingSummary = chrome.runtime.sendMessage({
+          source: "stopnblock", type: "block-details", details: { advertiser, location }
+        }).catch((error) => ({ summary: null, error: error.message }));
+        void pendingSummary.then((answer) => {
+          if (answer?.summary) {
+            log("IMPORTANT", `Summary: ${answer.summary}`);
+          } else if (answer?.error) {
+            log("WARN", "Step: Advertiser ai summary. Msg: AI summary missing. AI timed out.", answer.error);
+            log("IMPORTANT", "Summary: (problem retrieving)");
+          }
+        });
       }
 
       step = "step4";

@@ -20,8 +20,8 @@ The automation relies on external interfaces and English labels. A human should 
 
 - `logger.js` holds the shared constants and the `log(severity, message)` function. `content.js`, `background.js` and `popup.js` load it.
 - Severities are `IMPORTANT`, `ERROR`, `WARN` and `DEBUG`. `IMPORTANT` always prints.
-- `LOG_LEVEL` in `logger.js` sets the rest: `"ERROR"` shows ERROR, `"WARN"` shows ERROR and WARN, `"DEBUG"` shows everything. Before a release, set it back to `"WARN"`.
-- To turn DEBUG lines on, set `LOG_LEVEL = "DEBUG"` in `logger.js`, then reload the extension at `chrome://extensions`. Only the lines that are not commented out print.
+- `LOG_LEVEL` in `logger.js` sets the rest: `LogLevel.Error` shows ERROR, `LogLevel.Warn` shows ERROR and WARN, `LogLevel.Debug` shows everything. Before a release, set it to `LogLevel.Warn`.
+- To turn DEBUG lines on, set `LOG_LEVEL = LogLevel.Debug` in `logger.js`, then reload the extension at `chrome://extensions`. Only the lines that are not commented out print.
 - Caught errors go through `logError(message, error)`. It prints the ERROR line, the error's stack on the next line, then `--- end of error message ---`.
 - Log lines look like `yyyy.mm.dd hh:mm  [SEVERITY] StopNBlock.file.function:line message`. Steps run from `[stepN]` (start) to `[step8]` (ad check).
 - ERROR lines show at every level.

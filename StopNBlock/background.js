@@ -22,7 +22,7 @@ async function trigger(tab, source) {
   }
   if (running.has(tab.id)) return;
 
-  const run = { finished: false, error: null };
+  const run = { finished: false, error: null, adInfo: null };
   running.set(tab.id, run);
   try {
     await setBadge(tab.id, "");
@@ -62,7 +62,7 @@ chrome.commands.onCommand.addListener((command) => {
 });
 
 const GEMINI_MODEL = "gemini-2.5-flash";
-const SUMMARY_TIMEOUT_MS = 4000;
+const SUMMARY_TIMEOUT_MS = 15000;
 const LIST_SIZE = 10;
 
 // Storage is an optional permission: it is only ever requested from the popup.
@@ -70,11 +70,19 @@ async function hasStorage() {
   return chrome.permissions.contains({ permissions: ["storage"] });
 }
 
-// Two-to-five-word headline of what the advertiser advertises. Returns null when there is no key.
-async function summarize(advertiser) {
+// Telegraphic headline from everything we know about the ad. Returns null when AI is off or there is no key.
+async function summarize(details) {
   if (!(await hasStorage())) return { summary: null };
-  const { geminiKey } = await chrome.storage.local.get("geminiKey");
-  if (!geminiKey) return { summary: null };
+  const { geminiKey, useAi = true } = await chrome.storage.local.get(["geminiKey", "useAi"]);
+  if (!geminiKey || !useAi) return { summary: null };
+
+  const facts = [
+    `Advertiser: ${details.advertiser}`,
+    details.location && `Advertiser location: ${details.location}`,
+    details.headline && `Ad headline: ${details.headline}`,
+    details.description && `Ad short description: ${details.description}`,
+    details.site && `Website: ${details.site}`
+  ].filter(Boolean).join("\n");
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
@@ -87,8 +95,9 @@ async function summarize(advertiser) {
         body: JSON.stringify({
           contents: [{
             parts: [{
-              text: "What is this advertiser advertising? Reply with a telegraphic headline of 2 to 5 words and nothing else. " +
-                `Advertiser: ${advertiser}`
+              text: "Using the information below, write a telegraphic informative headline (under 15 words) " +
+                "saying what this ad is really promoting and who is behind it. Mention known affiliations " +
+                "or doubtful claims. Reply with the headline only.\n\n" + facts
             }]
           }]
         }),
@@ -99,26 +108,45 @@ async function summarize(advertiser) {
     const data = await response.json();
     return { summary: data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null };
   } catch (error) {
-    return { summary: null, error: error.name === "AbortError" ? "no answer within 4 seconds" : error.message };
+    return { summary: null, error: error.name === "AbortError" ? "no answer within 15 seconds" : error.message };
   } finally {
     clearTimeout(timer);
   }
 }
 
-// Keeps the last 10 blocked advertisers, newest first, only when "Store in list" is on.
-async function remember(details) {
-  if (!(await hasStorage())) return;
-  const { storeAdvertisers, advertiserList = [] } =
-    await chrome.storage.local.get(["storeAdvertisers", "advertiserList"]);
-  if (!storeAdvertisers) return;
+// Called when Block is clicked. Stores the row first (when "Store in list" is on), then asks the AI
+// and fills in the summary cell of that same row.
+async function recordBlock(details, tabId) {
+  const adInfo = running.get(tabId)?.adInfo ?? {};
+  const full = { ...adInfo, ...details };
+  const granted = await hasStorage();
+  const { storeAdvertisers, advertiserList = [] } = granted
+    ? await chrome.storage.local.get(["storeAdvertisers", "advertiserList"])
+    : {};
+  const storing = granted && Boolean(storeAdvertisers);
+
   const entry = {
-    name: details.advertiser,
-    location: details.location ?? null,
-    summary: details.summary ?? null,
+    id: crypto.randomUUID(),
+    name: full.advertiser,
+    location: full.location ?? null,
+    headline: full.headline ?? null,
+    description: full.description ?? null,
+    site: full.site ?? null,
+    summary: null,
     time: new Date().toISOString()
   };
-  const list = [entry, ...advertiserList.filter((item) => (item.name ?? item) !== entry.name)].slice(0, LIST_SIZE);
-  await chrome.storage.local.set({ advertiserList: list });
+  if (storing) {
+    const list = [entry, ...advertiserList.filter((item) => (item.name ?? item) !== entry.name)];
+    await chrome.storage.local.set({ advertiserList: list.slice(0, LIST_SIZE) });
+  }
+
+  const result = await summarize(full);
+  if (result.summary && storing) {
+    const { advertiserList: current = [] } = await chrome.storage.local.get("advertiserList");
+    const updated = current.map((item) => (item.id === entry.id ? { ...item, summary: result.summary } : item));
+    await chrome.storage.local.set({ advertiserList: updated });
+  }
+  return result;
 }
 
 // What the user has switched on. Storage is "Not-needed" when neither the key nor the list is on.
@@ -138,17 +166,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .catch(() => sendResponse(null));
     return true;
   }
-  if (message?.source === "stopnblock" && message.type === "summarize") {
-    void summarize(message.advertiser)
+  if (message?.source === "stopnblock" && message.type === "block-details") {
+    void recordBlock(message.details, sender.tab?.id)
       .then(sendResponse)
       .catch((error) => sendResponse({ summary: null, error: error.message }));
     return true; // keep the channel open for the async reply
   }
-  if (message?.source === "stopnblock" && message.type === "remember") {
-    void remember(message.details)
-      .catch((error) => logError("could not save the advertiser name", error))
-      .finally(() => sendResponse({ ok: true }));
-    return true;
+  if (message?.source === "stopnblock" && message.type === "ad-info") {
+    // Ad headline, short description and site, read from the YouTube player overlay.
+    const run = running.get(sender.tab?.id);
+    if (run) run.adInfo = message.info;
+    return;
   }
   if (message?.source === "stopnblock" && message.type === "start") {
     // Sent by the popup's Start button.
