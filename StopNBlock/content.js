@@ -199,7 +199,11 @@
       // log("DEBUG", "[step3] looking for the Block button");
       const block = await waitForElement(() => findByText(["Block ad", "Block"]), "Block ad");
 
-      const state = await chrome.runtime.sendMessage({ source: "stopnblock", type: "state" }).catch(() => null);
+      const state = await chrome.runtime.sendMessage({ source: "stopnblock", type: "state" })
+        .catch((error) => {
+          logError("could not read the settings from the extension", error);
+          return null;
+        });
       // The advertiser-details warnings only matter when the AI or the stored list is on.
       const watching = Boolean(state && (state.aiKey || state.storedList));
 

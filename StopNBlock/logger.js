@@ -5,7 +5,7 @@
   if (globalThis.logger) return;
 
   const APP_NAME = "StopNBlock";
-  const APP_VERSION = "1.0.10"; // manifest.json must carry the same number (Chrome requires it there)
+  const APP_VERSION = "1.0.13"; // manifest.json must carry the same number (Chrome requires it there)
   // Which severities print (IMPORTANT always prints):
   //   "ERROR" = IMPORTANT + ERROR
   //   "WARN"  = IMPORTANT + ERROR + WARN
@@ -53,5 +53,5 @@
     console.log("--- end of error message ---");
   }
 
-  globalThis.logger = { APP_NAME, APP_VERSION, log, logError };
+  globalThis.logger = { APP_NAME, APP_VERSION, LOG_LEVEL, log, logError };
 })();

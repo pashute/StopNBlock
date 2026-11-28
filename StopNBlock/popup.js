@@ -1,4 +1,4 @@
-const { APP_NAME, APP_VERSION, log } = globalThis.logger; // loaded by popup.html before this file
+const { APP_NAME, APP_VERSION, LOG_LEVEL } = globalThis.logger; // loaded by popup.html before this file
 
 const PERMISSION = { permissions: ["storage"] };
 
@@ -12,6 +12,8 @@ const keyForm = document.getElementById("keyForm");
 const keyInput = document.getElementById("keyInput");
 const saveKeyButton = document.getElementById("saveKey");
 const keyStatusEl = document.getElementById("keyStatus");
+const removeKeyButton = document.getElementById("removeKey");
+const reloadButton = document.getElementById("reloadButton");
 const storeToggle = document.getElementById("storeToggle");
 const listButton = document.getElementById("listButton");
 const listEl = document.getElementById("list");
@@ -78,6 +80,7 @@ async function refresh() {
   const hasKey = Boolean(stored.geminiKey);
 
   ledEl.classList.toggle("on", hasKey);
+  removeKeyButton.hidden = !(LOG_LEVEL === "DEBUG" && hasKey);
   setKeyButton.textContent = hasKey ? "Change AI Key" : "Set AI Key";
   keyStatusEl.textContent = hasKey
     ? "Key saved on this computer only. It is not shared with anyone."
@@ -123,10 +126,31 @@ saveKeyButton.addEventListener("click", async () => {
   await refresh();
 });
 
+removeKeyButton.addEventListener("click", async () => {
+  await chrome.storage.local.remove("geminiKey");
+  await refresh();
+});
+
+// A red ERR on the active tab means the last run failed: offer a reload, which clears it.
+async function showErrorReload() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id) return;
+  const badge = await chrome.action.getBadgeText({ tabId: tab.id });
+  reloadButton.hidden = !(LOG_LEVEL === "DEBUG" || badge === "ERR");
+}
+
+reloadButton.addEventListener("click", () => {
+  chrome.runtime.reload();
+});
+
 storeToggle.addEventListener("change", async () => {
-  if (storeToggle.checked && !(await askForStorage())) {
-    storeToggle.checked = false;
-    return;
+  if (storeToggle.checked) {
+    const granted = await askForStorage();
+    setStatus(granted ? "Storage permission: granted." : "Storage permission: not granted.");
+    if (!granted) {
+      storeToggle.checked = false;
+      return;
+    }
   }
   if (await chrome.permissions.contains(PERMISSION)) {
     await chrome.storage.local.set({ storeAdvertisers: storeToggle.checked });
@@ -139,5 +163,6 @@ listButton.addEventListener("click", async () => {
   if (!listEl.hidden) await refresh();
 });
 
+void showErrorReload().catch((error) => setStatus(`Error: ${error.message}`));
 void showShortcut().catch((error) => setStatus(`Error: ${error.message}`));
 void refresh().catch((error) => setStatus(`Error: ${error.message}`));
