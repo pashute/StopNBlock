@@ -1,41 +1,32 @@
 // Export of the blocked advertisers list to a file, opened in its own tab (export.html).
-// A tab stays open while the save dialog is shown; the popup would close and stop the export.
-// The folder is chosen first. The file must be directly inside that folder.
+// A tab stays open while the export runs; the popup would close and stop it.
+// The folder is chosen with a folder picker. The file is StopNBlock.csv inside that folder,
+// created or appended by name. No save dialog is shown.
 
 const EXPORT_HEADER = ["Advertiser", "Location", "Site", "Headline", "Summary"];
-const EXPORT_NAME_KEY = "stopnblock.exportName";
-const EXPORT_DEFAULT_NAME = "StopNBlock.csv";
+const EXPORT_FILE_NAME = "StopNBlock.csv";
 const FOLDER_KEY = "folder";
-const FILE_KEY = "csv";
-const FILE_TYPES = [{ description: "Pipe-separated list", accept: { "text/csv": [".csv"] } }];
 
 const chooseFolderButton = document.getElementById("chooseFolder");
-const chooseFileButton = document.getElementById("chooseFile");
-const exportButton = document.getElementById("exportList");
-const currentFileEl = document.getElementById("currentFile");
 const currentFolderEl = document.getElementById("currentFolder");
+const currentPathEl = document.getElementById("currentPath");
+const exportButton = document.getElementById("exportList");
 const statusEl = document.getElementById("status");
 
 function setStatus(text) {
   statusEl.textContent = text;
 }
 
-function showCurrentFile() {
-  currentFileEl.textContent = localStorage.getItem(EXPORT_NAME_KEY) || "none chosen";
-}
-
-// The folder name comes from the stored folder handle. The browser does not give the full path.
-async function showCurrentFolder() {
+// Shows the folder and the path used for export. The browser gives only the folder name,
+// not the full folder path, so the path is shown as folder name + file name.
+async function showState() {
   const folder = await loadHandle(FOLDER_KEY);
   currentFolderEl.textContent = folder ? folder.name : "none chosen";
-  chooseFileButton.disabled = !folder;
+  currentPathEl.textContent = folder ? `${folder.name}\\${EXPORT_FILE_NAME}` : "none (choose a folder first)";
   return folder;
 }
 
-showCurrentFile();
-showCurrentFolder().catch((error) => setStatus(`Could not read the saved folder: ${error.message}`));
-
-// The file handle cannot go in localStorage (it is not a string), so handles are kept in IndexedDB.
+// The folder handle is kept in IndexedDB, because a handle cannot go in localStorage.
 function openHandleDb() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("stopnblock-export", 1);
@@ -64,50 +55,14 @@ async function saveHandle(key, value) {
   });
 }
 
-// The save dialog starts in the folder, but the user can still pick another one.
-// So the chosen file is checked: it must be a direct child of the folder.
-async function isDirectlyInFolder(folder, fileHandle) {
-  const path = await folder.resolve(fileHandle);
-  return path !== null && path.length === 1;
-}
-
-// Choosing a folder clears any file chosen earlier, since that file may be in another folder.
 chooseFolderButton.addEventListener("click", async () => {
   try {
     const folder = await showDirectoryPicker({ mode: "readwrite" });
     await saveHandle(FOLDER_KEY, folder);
-    await saveHandle(FILE_KEY, null);
-    localStorage.removeItem(EXPORT_NAME_KEY);
-    showCurrentFile();
-    await showCurrentFolder();
-    setStatus(`Folder chosen: ${folder.name}. Now choose the file.`);
+    await showState();
+    setStatus(`Folder chosen: ${folder.name}`);
   } catch (error) {
     if (error.name !== "AbortError") setStatus(`Could not choose a folder: ${error.message}`);
-  }
-});
-
-chooseFileButton.addEventListener("click", async () => {
-  try {
-    const folder = await loadHandle(FOLDER_KEY);
-    if (!folder) {
-      setStatus("Choose a folder first.");
-      return;
-    }
-    const handle = await showSaveFilePicker({
-      suggestedName: localStorage.getItem(EXPORT_NAME_KEY) || EXPORT_DEFAULT_NAME,
-      startIn: folder,
-      types: FILE_TYPES
-    });
-    if (!(await isDirectlyInFolder(folder, handle))) {
-      setStatus(`That file is not in the folder ${folder.name}. Choose a file in that folder.`);
-      return;
-    }
-    await saveHandle(FILE_KEY, handle);
-    localStorage.setItem(EXPORT_NAME_KEY, handle.name);
-    showCurrentFile();
-    setStatus(`File chosen: ${handle.name}`);
-  } catch (error) {
-    if (error.name !== "AbortError") setStatus(`Could not choose a file: ${error.message}`);
   }
 });
 
@@ -134,14 +89,12 @@ exportButton.addEventListener("click", async () => {
       setStatus("Choose a folder first.");
       return;
     }
-    const handle = await loadHandle(FILE_KEY);
-    if (!handle) {
-      setStatus("Choose a file first.");
-      return;
-    }
-    let mode = await handle.queryPermission({ mode: "readwrite" });
-    if (mode !== "granted") mode = await handle.requestPermission({ mode: "readwrite" });
+    let mode = await folder.queryPermission({ mode: "readwrite" });
+    if (mode !== "granted") mode = await folder.requestPermission({ mode: "readwrite" });
     if (mode !== "granted") return; // denied: nothing is written and nothing is said
+
+    // Creates StopNBlock.csv in the folder if it does not exist yet; otherwise opens it for appending.
+    const handle = await folder.getFileHandle(EXPORT_FILE_NAME, { create: true });
 
     const { advertiserList = [] } = await chrome.storage.local.get("advertiserList");
     const rows = advertiserList.map((entry) => exportLine(entryValues(entry)));
@@ -162,8 +115,10 @@ exportButton.addEventListener("click", async () => {
     await writable.seek(file.size);
     await writable.write(prefix + lines.join("\n") + "\n");
     await writable.close();
-    setStatus(`Added ${fresh.length} row(s) to ${handle.name}.`);
+    setStatus(`Added ${fresh.length} row(s) to ${folder.name}\\${EXPORT_FILE_NAME}.`);
   } catch (error) {
     setStatus(`Export failed: ${error.message}`);
   }
 });
+
+showState().catch((error) => setStatus(`Could not read the saved folder: ${error.message}`));

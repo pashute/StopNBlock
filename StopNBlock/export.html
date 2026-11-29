@@ -7,20 +7,16 @@
   <style>
     body { margin: 24px; font: 15px/1.4 system-ui, sans-serif; background: #ffffff; color: #1f1f1f; }
     button { padding: 8px 14px; font: inherit; border: 0; border-radius: 4px; background: #b3261e; color: #fff; cursor: pointer; }
+    button:disabled { background: #9e9e9e; cursor: default; }
     .status { margin-top: 14px; color: #5f6368; }
   </style>
 </head>
 <body>
   <h1>StopNBlock: export the blocked advertisers list</h1>
-  <p>Choose the file once. Later exports add new rows to the same file.</p>
-  <p>
-    <button id="chooseFolder">Choose folder…</button>
-  </p>
-  <p>
-    <button id="chooseFile" disabled>Choose file…</button>
-    File: <strong id="currentFile">none chosen</strong>
-    <span id="currentFolderWrap">in folder: <strong id="currentFolder">none chosen</strong></span>
-  </p>
+  <p>Choose the folder once. The list is saved as StopNBlock.csv in that folder. Later exports add new rows to it.</p>
+  <p><button id="chooseFolder">Choose folder…</button></p>
+  <p>Folder: <strong id="currentFolder">none chosen</strong></p>
+  <p>Used for export: <strong id="currentPath">none (choose a folder first)</strong></p>
   <p><button id="exportList">Export list</button></p>
   <div class="status" id="status"></div>
   <script src="export.js"></script>
