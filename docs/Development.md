@@ -24,10 +24,19 @@
 
 2.4 Steps: (Instructions to AI)
 
-1. Set version: Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`. Then do not move on to step 2 without consent. Request to move on to `step 2. Initiate`, and wait for the human's OK (as in 2.2 above).
+1. Set version: 
+   1.1 Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`
+   1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with headline telegraphic summary of issue task fix nums and names. 
+   1.3 Copy to clipboard so he can paste it in textbox.
+   1.4 In the chat, tell the commit msg to the user, and instruct to paste. 
+   1.4 Move on only after consent (Fully comply with 2.2 above):
+      1.4.1 With Task-fix cycle header, ask to move on to `step 2. Initiate`.
+      1.4.2 Wait for human's specific approval to move on. 
 
 2. Initiate: Discuss the task and planned fix.
-3. Fix: Implement the agreed-upon fixes.
+3. Fix: 
+   3.1 Update the `.git/COMMIT_MSG_DRAFT`, copy to clipboard, and notify the user in chat.
+   3.2 Implement the agreed-upon fixes.
 4. Discuss fixed: Discuss what was done.
 5. Test steps:
    5.1 Test plan: Plan in your head what test steps are needed.
@@ -42,7 +51,7 @@
 8. Closing issue:
    8.1 Propose closing text: Mention any unclosed tasks and propose remarks for a comment per task if any remarks are needed.
    8.2 Close issue: Upon approval, post the comment, check off the completed task checkboxes to mark them as done, and close the GitHub issue.
-9. Done: Propose the next open issue to work on, or ask to go back to regular dev mode if there are no open issues.
+9.  Done: Propose the next open issue to work on, or ask to go back to regular dev mode if there are no open issues.
 
 
 ## Build and deploy
