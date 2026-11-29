@@ -14,9 +14,19 @@
 
 ## 2. Task-Fix Cycle
 
-2.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the header:
+2.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the header. Each line is on its own line:
 
-  Hand in hand with human. Task-Fix Cycle #[{current version}]({github issue url}) {issuename}:{taskname} step {stepnum}.{stepname} ({fixnum}.{fixname})
+  Task-Fix Cycle #{version and link to issue}
+  Hand in hand with human.
+  {issuename},  Task: {tasknum}. {taskname},  Step {stepnum}: {stepname}.  Fix {fixnum}. {fixname}
+
+  The fix details (`  Fix {fixnum}. {fixname}`) are only when available: fixnum and fixname are shown only once step 2 has defined the fix. If not available, omit the fix details.
+
+2.1.1 Commit message: the AI writes it in the form below, with the link to the issue, followed by `: `. Each item is separated by ` :: `. The fix item is only when available.
+
+  [#{version}]({github issue url}): {issuenum}. {issuename, without the word `feature`} :: {tasknum}. {taskname} :: {fixnum}. {fixname}
+
+  Example: [#1.7.1.1](https://github.com/pashute/StopNBlock/issues/7): 7. Polish looks :: 1. Export file path :: 1. Folder first
 
 2.2 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
@@ -26,12 +36,12 @@
 
 1. Set version: 
    1.1 Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`
-   1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with headline telegraphic summary of issue task fix nums and names. 
+   1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with the commit message in the format of 2.1.1 (fix item only when available). 
    1.3 Copy to clipboard so he can paste it in textbox.
    1.4 In the chat, tell the commit msg to the user, and instruct to paste. 
-   1.4 Move on only after consent (Fully comply with 2.2 above):
-      1.4.1 With Task-fix cycle header, ask to move on to `step 2. Initiate`.
-      1.4.2 Wait for human's specific approval to move on. 
+   1.5 Move on only after consent (Fully comply with 2.2 above):
+      1.5.1 With Task-fix cycle header, ask to move on to `step 2. Initiate`.
+      1.5.2 Wait for human's specific approval to move on. 
 
 2. Initiate: Discuss the task and planned fix.
 3. Fix: 
