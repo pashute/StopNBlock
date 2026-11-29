@@ -24,7 +24,7 @@
 
 2.4 Steps: (Instructions to AI)
 
-1. Set version: Set the version (without asking the human) to `{issue}.{task}.{fixnum}`. Then do not move on to step 2 without consent. Request to move on to `step 2. Initiate`, and wait for the human's OK (as in 2.2 above).
+1. Set version: Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`. Then do not move on to step 2 without consent. Request to move on to `step 2. Initiate`, and wait for the human's OK (as in 2.2 above).
 
 2. Initiate: Discuss the task and planned fix.
 3. Fix: Implement the agreed-upon fixes.
