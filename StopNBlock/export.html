@@ -13,9 +13,15 @@
 <body>
   <h1>StopNBlock: export the blocked advertisers list</h1>
   <p>Choose the file once. Later exports add new rows to the same file.</p>
-  <p>Current file: <strong id="currentFile">none chosen</strong></p>
-  <button id="chooseFile">Choose file…</button>
-  <button id="exportList">Export list</button>
+  <p>
+    <button id="chooseFolder">Choose folder…</button>
+  </p>
+  <p>
+    <button id="chooseFile" disabled>Choose file…</button>
+    File: <strong id="currentFile">none chosen</strong>
+    <span id="currentFolderWrap">in folder: <strong id="currentFolder">none chosen</strong></span>
+  </p>
+  <p><button id="exportList">Export list</button></p>
   <div class="status" id="status"></div>
   <script src="export.js"></script>
 </body>

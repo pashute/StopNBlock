@@ -16,7 +16,7 @@
 
 2.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the header:
 
-  Task-Fix Cycle #[{current version}]({github issue url}) {issuename}:{taskname} step {stepnum}.{stepname} ({fixnum}.{fixname}) Hand in hand with human.
+  Hand in hand with human. Task-Fix Cycle #[{current version}]({github issue url}) {issuename}:{taskname} step {stepnum}.{stepname} ({fixnum}.{fixname})
 
 2.2 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
