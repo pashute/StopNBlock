@@ -58,29 +58,40 @@
     });
   }
 
-  // Visible ad text on the YouTube page (advertiser, ad message, button text).
-  function adText() {
-    return [...document.querySelectorAll(
-      ".ytp-ad-text, .ytp-ad-preview-text, .ytp-ad-message-container, .ytp-ad-simple-ad-badge, .ytp-ad-button-text, .ytp-ad-visit-advertiser-button"
-    )].filter(visible).map((element) => element.textContent.trim()).filter(Boolean);
-  }
-
-  // Ad headline, short description and website, read from the YouTube player's ad overlay.
-  // Lines such as "Ad", "Skip" and the countdown are dropped. The site comes from a link, if there is one.
-  function adOverlay() {
-    const container = document.querySelector(".ytp-ad-player-overlay-layout, .ytp-ad-player-overlay") || document;
-    const lines = (container.innerText || "").split("\n").map((line) => line.trim())
+  // Ad headline and website, read from the YouTube player's ad overlay.
+  // The website comes from the "Visit site" control: a domain in its link, its label or its title.
+    function adOverlay() {
+    const player = document.querySelector("#movie_player") || document;
+    const domainOf = (text) => {
+      const match = String(text || "").match(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?=[\/?#:\s]|$)/i);
+      return match && !/youtube\.com|google\./i.test(match[1]) ? match[1].toLowerCase() : null;
+    };
+    const lines = (player.innerText || "").split("\n").map((line) => line.trim())
       .filter((line) => line && !/^(ad|sponsored|advertisement|visit site|skip)$/i.test(line) && !/^\d+:\d+/.test(line));
-    const links = [...container.querySelectorAll("a[href]")];
-    const siteLink = links.find((link) => /visit|site/i.test(link.textContent || "")) ||
-      links.find((link) => /^https?:/.test(link.href) && !/youtube\.com/i.test(link.href));
+    // Only short labels count, so a large container that happens to contain the word "visit" is not picked.
+    const visit = [...player.querySelectorAll("a, button, [role='button'], div, span")]
+      .find((element) => {
+        const label = `${element.textContent || ""} ${element.getAttribute("aria-label") || ""}`.trim();
+        return label.length <= 60 && /visit/i.test(label);
+      });
     let site = null;
-    try {
-      site = siteLink ? new URL(siteLink.href).hostname : null;
-    } catch {
-      site = null;
+    if (visit) {
+      const anchor = visit.closest("a[href]") || visit.querySelector("a[href]");
+      const values = [anchor?.href, visit.getAttribute("href"), visit.getAttribute("aria-label"),
+        visit.getAttribute("title"), visit.textContent];
+      site = values.map(domainOf).find(Boolean) ?? null;
     }
-    return { headline: lines[0] ?? null, description: lines[1] ?? null, site };
+    // No domain from the "Visit" control: a line that is only a website is taken as the site.
+    if (!site) {
+      const websiteLine = lines.find((line) => /^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\/?$/i.test(line));
+      site = websiteLine ? domainOf(websiteLine) : null;
+    }
+    return {
+      headline: lines.find((line) => !domainOf(line)) ?? null,
+      site,
+      overlayText: lines.slice(0, 6).join(" | ").slice(0, 300),
+      visitHtml: visit ? visit.outerHTML.slice(0, 300) : null
+    };
   }
 
   // Start of the visible text of the About this ad / Ad Center frame.
@@ -164,9 +175,9 @@
         )].find(visible),
         "the ad information button"
       );
-      log("DEBUG", `[step2] ad text on page: ${JSON.stringify(adText())}`);
-      const adInfo = adOverlay();
+      const { visitHtml, ...adInfo } = adOverlay();
       log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
+      log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
       chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
       // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();

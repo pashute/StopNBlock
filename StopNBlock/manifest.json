@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StopNBlock",
-  "version": "1.0.17",
-  "description": "Stop and request block of YouTube ads.",
+  "version": "1.0.20",
+  "description": "Stop and request block of YouTube ad.",
   "permissions": ["activeTab", "scripting"],
   "optional_permissions": ["storage"],
   "host_permissions": [

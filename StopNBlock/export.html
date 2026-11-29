@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StopNBlock export</title>
+  <style>
+    body { margin: 24px; font: 15px/1.4 system-ui, sans-serif; background: #ffffff; color: #1f1f1f; }
+    button { padding: 8px 14px; font: inherit; border: 0; border-radius: 4px; background: #b3261e; color: #fff; cursor: pointer; }
+    .status { margin-top: 14px; color: #5f6368; }
+  </style>
+</head>
+<body>
+  <h1>StopNBlock: export the blocked advertisers list</h1>
+  <p>Choose the file once. Later exports add new rows to the same file.</p>
+  <button id="exportList">Export list</button>
+  <div class="status" id="status"></div>
+  <script src="export.js"></script>
+</body>
+</html>
