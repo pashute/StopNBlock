@@ -6,11 +6,35 @@ const EXPORT_NAME_KEY = "stopnblock.exportName";
 const EXPORT_DEFAULT_NAME = "StopNBlock.csv";
 
 const exportButton = document.getElementById("exportList");
+const chooseButton = document.getElementById("chooseFile");
+const currentFileEl = document.getElementById("currentFile");
 const statusEl = document.getElementById("status");
 
 function setStatus(text) {
   statusEl.textContent = text;
 }
+
+function showCurrentFile() {
+  currentFileEl.textContent = localStorage.getItem(EXPORT_NAME_KEY) || "none chosen";
+}
+
+showCurrentFile();
+
+// Always opens the save dialog, so the file can be changed at any time.
+chooseButton.addEventListener("click", async () => {
+  try {
+    const handle = await showSaveFilePicker({
+      suggestedName: localStorage.getItem(EXPORT_NAME_KEY) || EXPORT_DEFAULT_NAME,
+      types: [{ description: "Pipe-separated list", accept: { "text/csv": [".csv"] } }]
+    });
+    await saveHandle(handle);
+    localStorage.setItem(EXPORT_NAME_KEY, handle.name);
+    showCurrentFile();
+    setStatus(`File chosen: ${handle.name}`);
+  } catch (error) {
+    if (error.name !== "AbortError") setStatus(`Could not choose a file: ${error.message}`);
+  }
+});
 
 // The file handle cannot go in localStorage (it is not a string), so it is kept in IndexedDB.
 function openHandleDb() {
