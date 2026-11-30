@@ -1,4 +1,4 @@
-# Development
+# Development version 1.0.0
 
 ## 1. Development Instructions
 
@@ -12,57 +12,9 @@
 1.3.4 Advancing the version number is done by the human developer only.
 1.3.5 All responses say: `Dev mode - direct on main. manual testing and version setting, commit only after consent. always commit with push`
 
-## 2. Task-Fix Cycle
+## 2. Task-fix Cycle
 
-2.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the header. Each line is on its own line:
-
-  Task-Fix Cycle #{version and link to issue}
-  Hand in hand with human.
-  {issuename},  Task: {tasknum}. {taskname},  Step {stepnum}: {stepname}.  Fix {fixnum}. {fixname}
-
-  The fix details (`  Fix {fixnum}. {fixname}`) are only when available: fixnum and fixname are shown only once step 2 has defined the fix. If not available, omit the fix details.
-
-2.1.1 Commit message: the AI writes it in the form below, with the link to the issue, followed by `: `. Each item is separated by ` :: `. The fix item is only when available.
-
-  [#{version}]({github issue url}): {issuenum}. {issuename, without the word `feature`} :: {tasknum}. {taskname} :: {fixnum}. {fixname}
-
-  Example: [#1.7.1.1](https://github.com/pashute/StopNBlock/issues/7): 7. Polish looks :: 1. Export file path :: 1. Folder first
-
-2.2 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
-
-2.3 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
-
-2.4 Steps: (Instructions to AI)
-
-1. Set version: 
-   1.1 Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`
-   1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with the commit message in the format of 2.1.1 (fix item only when available). 
-   1.3 Copy to clipboard so he can paste it in textbox.
-   1.4 In the chat, tell the commit msg to the user, and instruct to paste. 
-   1.5 Move on only after consent (Fully comply with 2.2 above):
-      1.5.1 With Task-fix cycle header, ask to move on to `step 2. Initiate`.
-      1.5.2 Wait for human's specific approval to move on. 
-
-2. Initiate: Discuss the task and planned fix.
-3. Fix: 
-   3.1 Update the `.git/COMMIT_MSG_DRAFT`, copy to clipboard, and notify the user in chat.
-   3.2 Implement the agreed-upon fixes.
-4. Discuss fixed: Discuss what was done.
-5. Test steps:
-   5.1 Test plan: Plan in your head what test steps are needed.
-   5.2 Test instruct: Instruct the human how to test, one test step at a time.
-   5.3 Test step header: In each response heading, add the test-step number and name.
-   5.4 Test step follow-up: For each test step, discuss the results and cycle through any changes due, following the current test step discussion.
-   5.5 If major changes are needed, propose a new plan and ask the human to decide whether to update the plans and commit (and push) or first complete the new fixes.
-6. Commit (human): Once all test steps have been completed successfully:
-   6.1 Give the human a commit summary of the fix.
-   6.2 Request that the human commit.
-7. Moving on: Get approval to move on to the next task. Re-iterate that all testing and commits are done by the human only.
-8. Closing issue:
-   8.1 Propose closing text: Mention any unclosed tasks and propose remarks for a comment per task if any remarks are needed.
-   8.2 Close issue: Upon approval, post the comment, check off the completed task checkboxes to mark them as done, and close the GitHub issue.
-9.  Done: Propose the next open issue to work on, or ask to go back to regular dev mode if there are no open issues.
-
+See [/docs/dev/TaskfixCycle.md](./dev/TaskfixCycle.md)
 
 ## Build and deploy
 
