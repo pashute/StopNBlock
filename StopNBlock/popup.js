@@ -17,16 +17,21 @@ const removeKeyButton = document.getElementById("removeKey");
 const reloadButton = document.getElementById("reloadButton");
 const storeToggle = document.getElementById("storeToggle");
 const listButton = document.getElementById("listButton");
-const foldMark = document.getElementById("foldMark");
-const listArea = document.getElementById("listArea");
-const clearListButton = document.getElementById("clearList");
 const exportButton = document.getElementById("exportList");
+const folderLineEl = document.getElementById("folderLine");
+const changeFolderButton = document.getElementById("changeFolder");
 
-// The export runs in its own tab: the save dialog would otherwise close this popup.
+// The list and the export open in their own tabs: a folder picker or a save would otherwise
+// close this popup.
+listButton.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("ListUI.html") });
+});
 exportButton.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("export.html") });
 });
-const listEl = document.getElementById("list");
+changeFolderButton.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("export.html#choose") });
+});
 
 function setStatus(text) {
   statusEl.textContent = text;
@@ -49,45 +54,6 @@ function askForStorage() {
   return chrome.permissions.request(PERMISSION);
 }
 
-function cell(text) {
-  const td = document.createElement("td");
-  td.textContent = text || "-";
-  return td;
-}
-
-// Table of all blocked advertisers from the records store. Older entries were plain names.
-function renderList(entries) {
-  listEl.innerHTML = "";
-  const head = document.createElement("tr");
-  for (const title of ["Advertiser", "Location", "Site", "Headline", "Summary"]) {
-    const th = document.createElement("th");
-    th.textContent = title;
-    head.appendChild(th);
-  }
-  listEl.appendChild(head);
-
-  if (entries.length === 0) {
-    const row = document.createElement("tr");
-    const td = cell("Nothing stored yet.");
-    td.colSpan = 5;
-    row.appendChild(td);
-    listEl.appendChild(row);
-    return;
-  }
-  for (const entry of entries) {
-    const item = typeof entry === "string" ? { name: entry } : entry;
-    const row = document.createElement("tr");
-    row.append(
-      cell(item.advertiser ?? item.name),
-      cell(item.location),
-      cell(item.site),
-      cell(item.headline),
-      cell(item.summary)
-    );
-    listEl.appendChild(row);
-  }
-}
-
 async function refresh() {
   const granted = await chrome.permissions.contains(PERMISSION);
   const stored = granted
@@ -105,7 +71,9 @@ async function refresh() {
   useAiToggle.checked = hasKey && (stored.useAi ?? true);
   removeKeyButton.hidden = !(LOG_LEVEL === LogLevel.Debug && hasKey);
   storeToggle.checked = granted && Boolean(stored.storeAdvertisers);
-  renderList(granted ? await simpDataStore.get() : []);
+
+  const folder = await exportFolder.load();
+  folderLineEl.textContent = `Export folder: ${folder ? folder.name : "not set"}`;
 }
 
 reloadButton.addEventListener("click", () => {
@@ -174,18 +142,6 @@ storeToggle.addEventListener("change", async () => {
   if (await chrome.permissions.contains(PERMISSION)) {
     await chrome.storage.local.set({ storeAdvertisers: storeToggle.checked });
   }
-  await refresh();
-});
-
-listButton.addEventListener("click", async () => {
-  listArea.hidden = !listArea.hidden;
-  foldMark.textContent = listArea.hidden ? "v" : "^";
-  if (!listArea.hidden) await refresh();
-});
-
-clearListButton.addEventListener("click", async () => {
-  if (!(await chrome.permissions.contains(PERMISSION))) return;
-  await simpDataStore.clear();
   await refresh();
 });
 

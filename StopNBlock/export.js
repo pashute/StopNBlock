@@ -1,14 +1,13 @@
-// Export of the blocked advertisers list to a file, opened in its own tab (export.html).
-// A tab stays open while the export runs; the popup would close and stop it.
-// The folder is chosen with a folder picker. The file is StopNBlock.csv inside that folder,
-// created or appended by name. No save dialog is shown.
+// Export of the blocked-ads records to StopNBlock.xlsx in the export folder (export.html).
+// It opens in its own tab from the popup, because the folder picker would close the popup.
+// The workbook is rebuilt from all records each time and replaces the file.
+// Opened with #choose, the tab only lets the user change the folder.
 
-const EXPORT_HEADER = ["Advertiser", "Location", "Site", "Headline", "Summary"];
-const EXPORT_FILE_NAME = "StopNBlock.csv";
-const FOLDER_KEY = "folder";
+const EXPORT_FILE_NAME = "StopNBlock.xlsx";
+const SHEET_NAME = "Blocked ads";
 
 const chooseFolderButton = document.getElementById("chooseFolder");
-const currentFolderEl = document.getElementById("currentFolder");
+const folderEl = document.getElementById("currentFolder");
 const exportButton = document.getElementById("exportList");
 const statusEl = document.getElementById("status");
 
@@ -16,108 +15,100 @@ function setStatus(text) {
   statusEl.textContent = text;
 }
 
-// Shows the folder name. The browser gives only the folder name, not the full folder path.
-// Export is enabled only once a folder is chosen.
-async function showState() {
-  const folder = await loadHandle(FOLDER_KEY);
-  currentFolderEl.textContent = folder ? folder.name : "none chosen";
+async function showFolder() {
+  const folder = await exportFolder.load();
+  folderEl.textContent = folder ? folder.name : "not set";
   exportButton.disabled = !folder;
   return folder;
 }
 
-// The folder handle is kept in IndexedDB, because a handle cannot go in localStorage.
-function openHandleDb() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open("stopnblock-export", 1);
-    request.onupgradeneeded = () => request.result.createObjectStore("handles");
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+// Builds the workbook from all records and writes it to the file in the folder.
+async function writeWorkbook(folder) {
+  const records = await simpDataStore.get();
+
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet(SHEET_NAME);
+  sheet.columns = [
+    { header: "Date and Time", key: "date", width: 18 },
+    { header: "Advertiser", key: "advertiser", width: 26 },
+    { header: "Site", key: "site", width: 26 },
+    { header: "Advertisement", key: "headline", width: 34 },
+    { header: "Summary", key: "summary", width: 70 }
+  ];
+  for (const record of records) {
+    sheet.addRow({
+      date: simpDataStore.toDate(record.ts),
+      advertiser: record.advertiser,
+      site: record.site,
+      headline: record.headline,
+      summary: record.summary
+    });
+  }
+  sheet.getColumn("date").numFmt = "yyyy-mm-dd hh:mm";
+  sheet.getRow(1).font = { bold: true };
+  sheet.views = [{ state: "frozen", ySplit: 1 }];
+
+  const buffer = await workbook.xlsx.writeBuffer();
+  const handle = await folder.getFileHandle(EXPORT_FILE_NAME, { create: true });
+  const writable = await handle.createWritable();
+  await writable.write(buffer);
+  await writable.close();
+  return records.length;
 }
 
-async function loadHandle(key) {
-  const db = await openHandleDb();
-  return new Promise((resolve, reject) => {
-    const request = db.transaction("handles").objectStore("handles").get(key);
-    request.onsuccess = () => resolve(request.result ?? null);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function saveHandle(key, value) {
-  const db = await openHandleDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("handles", "readwrite");
-    tx.objectStore("handles").put(value, key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
+async function runExport(folder) {
+  const count = await writeWorkbook(folder);
+  setStatus(`Exported ${count} record(s) to ${folder.name}\\${EXPORT_FILE_NAME}.`);
 }
 
 chooseFolderButton.addEventListener("click", async () => {
   try {
     const folder = await showDirectoryPicker({ mode: "readwrite" });
-    await saveHandle(FOLDER_KEY, folder);
-    await showState();
+    await exportFolder.save(folder);
+    await showFolder();
     setStatus(`Folder chosen: ${folder.name}`);
   } catch (error) {
     if (error.name !== "AbortError") setStatus(`Could not choose a folder: ${error.message}`);
   }
 });
 
-// One pipe-separated line ("|"). A value containing a pipe or a quote is wrapped in quotes,
-// with its inner quotes doubled. Line breaks inside a value become spaces.
-function exportField(value) {
-  const text = String(value ?? "").replace(/\r?\n|\r/g, " ");
-  return /["|]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
-
-function exportLine(values) {
-  return values.map(exportField).join("|");
-}
-
-function entryValues(entry) {
-  const item = typeof entry === "string" ? { name: entry } : entry;
-  return [item.advertiser ?? item.name, item.location, item.site, item.headline, item.summary];
-}
-
+// A click gives the browser the user action it needs to ask for folder permission.
 exportButton.addEventListener("click", async () => {
   try {
-    const folder = await loadHandle(FOLDER_KEY);
+    const folder = await exportFolder.load();
     if (!folder) {
       setStatus("Choose a folder first.");
       return;
     }
     let mode = await folder.queryPermission({ mode: "readwrite" });
     if (mode !== "granted") mode = await folder.requestPermission({ mode: "readwrite" });
-    if (mode !== "granted") return; // denied: nothing is written and nothing is said
-
-    // Creates StopNBlock.csv in the folder if it does not exist yet; otherwise opens it for appending.
-    const handle = await folder.getFileHandle(EXPORT_FILE_NAME, { create: true });
-
-    const records = await simpDataStore.get();
-    const rows = records.map((entry) => exportLine(entryValues(entry)));
-    const file = await handle.getFile();
-    const existing = await file.text();
-    const existingLines = new Set(existing.split(/\r?\n/));
-    const fresh = rows.filter((row) => !existingLines.has(row));
-    const hasHeader = existing.trim() !== "";
-    const lines = hasHeader ? fresh : [exportLine(EXPORT_HEADER), ...fresh];
-    if (lines.length === 0) {
-      setStatus("Nothing new to add.");
+    if (mode !== "granted") {
+      setStatus("Permission to write to the folder was refused. Nothing was written.");
       return;
     }
-
-    // Append: start at the end of the existing file, adding a newline first if it lacks one.
-    const prefix = existing === "" || existing.endsWith("\n") ? "" : "\n";
-    const writable = await handle.createWritable({ keepExistingData: true });
-    await writable.seek(file.size);
-    await writable.write(prefix + lines.join("\n") + "\n");
-    await writable.close();
-    setStatus(`Added ${fresh.length} row(s) to ${folder.name}\\${EXPORT_FILE_NAME}.`);
+    await runExport(folder);
   } catch (error) {
     setStatus(`Export failed: ${error.message}`);
   }
 });
 
-showState().catch((error) => setStatus(`Could not read the saved folder: ${error.message}`));
+// Opened from the popup, the export runs by itself if the folder is already allowed.
+// Otherwise the user presses Export list.
+async function start() {
+  const folder = await showFolder();
+  if (!folder) {
+    setStatus("Choose a folder first.");
+    return;
+  }
+  if (location.hash === "#choose") {
+    setStatus("Folder shown. Press Export list to write the file.");
+    return;
+  }
+  if ((await folder.queryPermission({ mode: "readwrite" })) === "granted") {
+    await runExport(folder);
+  } else {
+    setStatus("Press Export list to write the file.");
+  }
+}
+
+start().catch((error) => setStatus(`Export failed: ${error.message}`));

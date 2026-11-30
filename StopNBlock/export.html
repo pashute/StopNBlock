@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StopNBlock export</title>
   <style>
-    body { margin: 24px; font: 15px/1.4 system-ui, sans-serif; background: #ffffff; color: #1f1f1f; }
-    button { padding: 8px 14px; font: inherit; border: 0; border-radius: 4px; background: #b3261e; color: #fff; cursor: pointer; }
-    button:disabled { background: #9e9e9e; cursor: default; }
-    .status { margin-top: 14px; color: #5f6368; }
+    :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --accent: #b3261e; --disabled: #9e9e9e; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --accent: #f28b82; --disabled: #5f6368; }
+    }
+    :root[data-theme="dark"] { --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --accent: #f28b82; --disabled: #5f6368; }
+    body { margin: 24px; font: 15px/1.4 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+    button { padding: 8px 14px; font: inherit; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; margin-right: 6px; }
+    button:disabled { background: var(--disabled); cursor: default; }
+    .status { margin-top: 14px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <h1>StopNBlock: export the blocked advertisers list</h1>
-  <p>Choose the folder once. The list is saved as StopNBlock.csv in that folder. Later exports add new rows to it.</p>
-  <p><button id="chooseFolder">Choose folder…</button></p>
-  <p>Folder: <strong id="currentFolder">none chosen</strong></p>
-  <p>Filename: <strong id="currentFile">StopNBlock.csv</strong></p>
-  <p><button id="exportList" disabled>Export list</button></p>
+  <h1>StopNBlock: export the blocked ads</h1>
+  <p>The list is written to StopNBlock.xlsx in the folder below. The file is rewritten with all records each time.</p>
+  <p>Folder: <strong id="currentFolder">not set</strong></p>
+  <p>
+    <button id="chooseFolder">Choose folder…</button>
+    <button id="exportList">Export list</button>
+  </p>
   <div class="status" id="status"></div>
+  <script src="lib/exceljs.min.js"></script>
+  <script src="exportFolder.js"></script>
   <script src="simpDataStore.js"></script>
   <script src="export.js"></script>
 </body>

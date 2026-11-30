@@ -36,6 +36,14 @@
       + `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
   }
 
+  // The local date and time of ts, as a Date (used for the Excel date cells).
+  function toDate(ts) {
+    const b = ts.match(/../g).map((h) => parseInt(h, 16));
+    const monthDay = (b[1] << 8) | b[2];
+    const minutes = (b[3] << 8) | b[4];
+    return new Date(BASE_YEAR + b[0], Math.floor(monthDay / 32) - 1, monthDay % 32, Math.floor(minutes / 60), minutes % 60);
+  }
+
   async function hashKey(fields) {
     const text = [fields.advertiser, fields.site, fields.headline].map((value) => value ?? "").join("|");
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -183,5 +191,5 @@
     await writeRecords([]);
   }
 
-  globalThis.simpDataStore = { add, get, search, remove, updateSummary, updateComment, clear, formatTs };
+  globalThis.simpDataStore = { add, get, search, remove, updateSummary, updateComment, clear, formatTs, toDate };
 })();

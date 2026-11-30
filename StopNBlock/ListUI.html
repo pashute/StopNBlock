@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StopNBlock: blocked ads</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --line: #e3e3e3; --head: #f4f5f7; --hover: #f8f9fb;
+      --accent: #b3261e; --disabled: #bdbdbd; --input: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c;
+        --hover: #25272b; --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
+    }
+    :root[data-theme="dark"] { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c;
+      --hover: #25272b; --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 22px 26px; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+    h1 { font-size: 18px; font-weight: 600; margin: 0 0 14px; }
+    .bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lock { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .lock input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+    .count { color: var(--muted); }
+    button { padding: 7px 14px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+    button:disabled { background: var(--disabled); color: #f5f5f5; cursor: not-allowed; }
+    .wrap { max-height: calc(100vh - 130px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1100px; }
+    thead th { position: sticky; top: 0; z-index: 1; background: var(--head); text-align: left; font-weight: 600;
+      padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+    thead th.nosort { cursor: default; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--hover); }
+    td.time { white-space: nowrap; color: var(--muted); }
+    td.summary { min-width: 260px; }
+    td.check, th.check { width: 36px; text-align: center; cursor: default; }
+    td.check input, th.check input { cursor: pointer; }
+    input.comment { width: 100%; min-width: 180px; padding: 5px 8px; font: inherit; color: var(--fg); background: var(--input);
+      border: 1px solid transparent; border-radius: 6px; }
+    input.comment:hover { border-color: var(--line); }
+    input.comment:focus { outline: none; border-color: var(--accent); }
+    .empty { padding: 22px; color: var(--muted); text-align: center; }
+    .status { margin-top: 10px; min-height: 1.4em; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Blocked ads</h1>
+  <div class="bar">
+    <label class="lock" id="lockLabel" title="Enable deletion">
+      <input type="checkbox" id="lock" checked> Locked
+    </label>
+    <button id="deleteSelected" disabled>Delete selected</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <div class="status" id="status"></div>
+  <script src="simpDataStore.js"></script>
+  <script src="listUI.js"></script>
+</body>
+</html>
