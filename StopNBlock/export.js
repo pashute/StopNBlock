@@ -9,7 +9,6 @@ const FOLDER_KEY = "folder";
 
 const chooseFolderButton = document.getElementById("chooseFolder");
 const currentFolderEl = document.getElementById("currentFolder");
-const currentPathEl = document.getElementById("currentPath");
 const exportButton = document.getElementById("exportList");
 const statusEl = document.getElementById("status");
 
@@ -17,12 +16,12 @@ function setStatus(text) {
   statusEl.textContent = text;
 }
 
-// Shows the folder and the path used for export. The browser gives only the folder name,
-// not the full folder path, so the path is shown as folder name + file name.
+// Shows the folder name. The browser gives only the folder name, not the full folder path.
+// Export is enabled only once a folder is chosen.
 async function showState() {
   const folder = await loadHandle(FOLDER_KEY);
   currentFolderEl.textContent = folder ? folder.name : "none chosen";
-  currentPathEl.textContent = folder ? `${folder.name}\\${EXPORT_FILE_NAME}` : "none (choose a folder first)";
+  exportButton.disabled = !folder;
   return folder;
 }
 
