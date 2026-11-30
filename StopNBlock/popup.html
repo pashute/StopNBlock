@@ -39,6 +39,9 @@
     .foldBtn { display: flex; justify-content: space-between; align-items: center; }
     .listActions { display: flex; gap: 6px; margin-top: 6px; }
     .listActions button { flex: 1; margin-top: 0; }
+    .listRow { display: flex; gap: 6px; margin-top: 6px; }
+    .listRow .foldBtn { flex: 1; margin-top: 0; }
+    .listRow #exportList { width: auto; margin-top: 0; }
     table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 11px; }
     th, td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--muted); vertical-align: top; }
   </style>
@@ -76,18 +79,21 @@
 
   <div class="section">
     <label><input type="checkbox" id="storeToggle"> Store in list</label>
-    <button class="secondary foldBtn" id="listButton"><span>Blocked advertisements list</span><span id="foldMark">v</span></button>
+    <div class="listRow">
+      <button class="secondary foldBtn" id="listButton"><span>Blocked advertisements list</span><span id="foldMark">v</span></button>
+      <button class="secondary" id="exportList">Export list</button>
+    </div>
     <div class="note">Privacy: List is on local storage, not shared with anyone.</div>
     <div id="listArea" hidden>
       <div class="listActions">
         <button class="secondary" id="clearList">Clear</button>
-        <button class="secondary" id="exportList">Export list</button>
       </div>
       <table id="list"></table>
     </div>
   </div>
 
   <script src="logger.js"></script>
+  <script src="simpDataStore.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -55,7 +55,7 @@ function cell(text) {
   return td;
 }
 
-// Table of the last 10 blocked advertisers. Older entries were plain names.
+// Table of all blocked advertisers from the records store. Older entries were plain names.
 function renderList(entries) {
   listEl.innerHTML = "";
   const head = document.createElement("tr");
@@ -91,7 +91,7 @@ function renderList(entries) {
 async function refresh() {
   const granted = await chrome.permissions.contains(PERMISSION);
   const stored = granted
-    ? await chrome.storage.local.get(["geminiKey", "storeAdvertisers", "advertiserList", "useAi"])
+    ? await chrome.storage.local.get(["geminiKey", "storeAdvertisers", "useAi"])
     : {};
   const hasKey = Boolean(stored.geminiKey);
 
@@ -105,7 +105,7 @@ async function refresh() {
   useAiToggle.checked = hasKey && (stored.useAi ?? true);
   removeKeyButton.hidden = !(LOG_LEVEL === LogLevel.Debug && hasKey);
   storeToggle.checked = granted && Boolean(stored.storeAdvertisers);
-  renderList(stored.advertiserList || []);
+  renderList(granted ? await simpDataStore.get() : []);
 }
 
 reloadButton.addEventListener("click", () => {
@@ -185,7 +185,7 @@ listButton.addEventListener("click", async () => {
 
 clearListButton.addEventListener("click", async () => {
   if (!(await chrome.permissions.contains(PERMISSION))) return;
-  await chrome.storage.local.set({ advertiserList: [] });
+  await simpDataStore.clear();
   await refresh();
 });
 

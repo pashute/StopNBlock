@@ -95,8 +95,8 @@ exportButton.addEventListener("click", async () => {
     // Creates StopNBlock.csv in the folder if it does not exist yet; otherwise opens it for appending.
     const handle = await folder.getFileHandle(EXPORT_FILE_NAME, { create: true });
 
-    const { advertiserList = [] } = await chrome.storage.local.get("advertiserList");
-    const rows = advertiserList.map((entry) => exportLine(entryValues(entry)));
+    const records = await simpDataStore.get();
+    const rows = records.map((entry) => exportLine(entryValues(entry)));
     const file = await handle.getFile();
     const existing = await file.text();
     const existingLines = new Set(existing.split(/\r?\n/));

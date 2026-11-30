@@ -1,4 +1,4 @@
-importScripts("logger.js", "aiAssess.js"); // logger: log() and logError(); aiAssess: all AI code
+importScripts("logger.js", "aiAssess.js", "simpDataStore.js"); // logger: log() and logError(); aiAssess: all AI code; simpDataStore: the records
 const { APP_NAME, APP_VERSION, log, logError } = globalThis.logger;
 const running = new Map();
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -61,8 +61,6 @@ chrome.commands.onCommand.addListener((command) => {
   })().catch((error) => logError("the keyboard shortcut failed", error));
 });
 
-const LIST_SIZE = 10;
-
 // Storage is an optional permission: it is only ever requested from the popup.
 async function hasStorage() {
   return chrome.permissions.contains({ permissions: ["storage"] });
@@ -74,27 +72,23 @@ function cleanAdvertiser(text) {
 }
 
 // Called when Block is clicked. Without AI, the four fields come from the Ad Center popup and the
-// overlay. The row is stored first (when "Store in list" is on). With AI, the AI's four fields
-// replace those values in the same row.
+// overlay. The ad is added to the records first (when "Store in list" is on), and a repeat of the
+// same ad only raises its duplicates count. The AI summary is then written into the same record.
 async function recordBlock(details, tabId) {
   const overlay = running.get(tabId)?.adInfo ?? {};
   const granted = await hasStorage();
-  const { storeAdvertisers, advertiserList = [] } = granted
-    ? await chrome.storage.local.get(["storeAdvertisers", "advertiserList"])
-    : {};
+  const { storeAdvertisers } = granted ? await chrome.storage.local.get("storeAdvertisers") : {};
   const storing = granted && Boolean(storeAdvertisers);
 
-  const entry = {
-    id: crypto.randomUUID(),
-    advertiser: cleanAdvertiser(details.advertiser),
-    location: details.location ?? null,
-    site: overlay.site ?? null,
-    headline: overlay.headline ?? null,
-    summary: null
-  };
+  let recordId = null;
   if (storing) {
-    const list = [entry, ...advertiserList.filter((item) => (item.advertiser ?? item.name) !== entry.advertiser)];
-    await chrome.storage.local.set({ advertiserList: list.slice(0, LIST_SIZE) });
+    const added = await simpDataStore.add({
+      advertiser: cleanAdvertiser(details.advertiser),
+      location: details.location ?? null,
+      site: overlay.site ?? null,
+      headline: overlay.headline ?? null
+    });
+    recordId = added.record.id;
   }
 
   const result = await aiAssess.summarize({
@@ -104,20 +98,7 @@ async function recordBlock(details, tabId) {
     site: overlay.site,
     overlayText: overlay.overlayText
   });
-  if (storing && (result.advertiser || result.location || result.site || result.headline || result.summary)) {
-    const { advertiserList: current = [] } = await chrome.storage.local.get("advertiserList");
-    const updated = current.map((item) => (item.id === entry.id
-      ? {
-        ...item,
-        advertiser: result.advertiser || item.advertiser,
-        location: result.location || item.location,
-        site: result.site || item.site,
-        headline: result.headline || item.headline,
-        summary: result.summary || null
-      }
-      : item));
-    await chrome.storage.local.set({ advertiserList: updated });
-  }
+  if (recordId && result.summary) await simpDataStore.updateSummary(recordId, result.summary);
   return result;
 }
 
