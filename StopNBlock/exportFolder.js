@@ -1,6 +1,6 @@
 // The export folder, kept in IndexedDB. A folder handle cannot go in localStorage.
-// Loaded as a classic script by popup.html and dialog.html.
-// The folder picker must run in a page that stays open (dialog.html), not in the popup.
+// Loaded as a classic script by popup.html.
+// The folder picker is opened from the popup button click (popup.js).
 (() => {
   if (globalThis.exportFolder) return;
 

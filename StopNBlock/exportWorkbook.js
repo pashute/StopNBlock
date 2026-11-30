@@ -14,6 +14,7 @@
     sheet.columns = [
       { header: "Date and Time", key: "date", width: 18 },
       { header: "Advertiser", key: "advertiser", width: 26 },
+      { header: "Location", key: "location", width: 22 },
       { header: "Site", key: "site", width: 26 },
       { header: "Advertisement", key: "headline", width: 34 },
       { header: "Summary", key: "summary", width: 70 }
@@ -22,6 +23,7 @@
       sheet.addRow({
         date: simpDataStore.toDate(record.ts),
         advertiser: record.advertiser,
+        location: record.location,
         site: record.site,
         headline: record.headline,
         summary: record.summary

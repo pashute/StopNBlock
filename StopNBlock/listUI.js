@@ -5,6 +5,7 @@
 const COLUMNS = [
   { key: "date", title: "Date and Time" },
   { key: "advertiser", title: "Advertiser" },
+  { key: "location", title: "Location" },
   { key: "site", title: "Site" },
   { key: "headline", title: "Advertisement" },
   { key: "summary", title: "Summary" },
@@ -134,6 +135,7 @@ function renderBody() {
       checkTd,
       textCell(record.date, "time"),
       textCell(record.advertiser),
+      textCell(record.location),
       textCell(record.site),
       textCell(record.headline),
       textCell(record.summary, "summary"),
