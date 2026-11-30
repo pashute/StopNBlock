@@ -22,27 +22,48 @@ const exportButton = document.getElementById("exportList");
 const folderLineEl = document.getElementById("folderLine");
 const changeFolderButton = document.getElementById("changeFolder");
 
-// The list opens in its own tab. Export and folder use a small dialog window (dialog.html),
-// because a system dialog would close this popup.
-function openDialog(action) {
-  chrome.windows.create({
-    url: chrome.runtime.getURL(`dialog.html?action=${action}`),
-    type: "popup",
-    width: 440,
-    height: 230,
-    focused: true
-  });
-}
-
 listButton.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("ListUI.html") });
 });
-exportButton.addEventListener("click", () => openDialog("export"));
-changeFolderButton.addEventListener("click", () => openDialog("folder"));
 
 function setStatus(text) {
   statusEl.textContent = text;
 }
+
+// Change...: the folder dialog opens straight from this click.
+changeFolderButton.addEventListener("click", async () => {
+  try {
+    const folder = await showDirectoryPicker({ mode: "readwrite" });
+    await exportFolder.save(folder);
+    setStatus(`Export folder set: ${folder.name}`);
+    await refresh();
+  } catch (error) {
+    if (error.name !== "AbortError") setStatus(`Could not choose a folder: ${error.message}`);
+  }
+});
+
+// Export...: the save dialog opens straight from this click. It starts in the export folder if one
+// is set. The file is overwritten with all records.
+exportButton.addEventListener("click", async () => {
+  try {
+    const folder = await exportFolder.load();
+    const handle = await showSaveFilePicker({
+      suggestedName: "StopNBlock.xlsx",
+      startIn: folder ?? "documents",
+      types: [{
+        description: "Excel workbook",
+        accept: { "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] }
+      }]
+    });
+    const { buffer, count } = await exportWorkbook.build();
+    const writable = await handle.createWritable(); // a new write replaces the whole file
+    await writable.write(buffer);
+    await writable.close();
+    setStatus(`Saved ${count} record(s) to ${handle.name}.`);
+  } catch (error) {
+    if (error.name !== "AbortError") setStatus(`Export failed: ${error.message}`);
+  }
+});
 
 versionEl.textContent = `v${APP_VERSION}`;
 // log("DEBUG", `[popup] ${APP_NAME} v${APP_VERSION} opened`);
