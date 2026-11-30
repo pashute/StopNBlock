@@ -152,7 +152,7 @@ function render() {
 async function load() {
   if (!(await chrome.permissions.contains({ permissions: ["storage"] }))) {
     records = [];
-    setStatus("Storage is off, so no list is shown. Turn on Store in list in the popup.");
+    setStatus("Storage is not allowed, so no list is shown. Allow storage in the popup.");
     render();
     return;
   }

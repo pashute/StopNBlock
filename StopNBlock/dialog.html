@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StopNBlock</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --accent: #b3261e; --disabled: #bdbdbd; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --accent: #f28b82; --disabled: #4a4d52; }
+    }
+    :root[data-theme="dark"] { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --accent: #f28b82; --disabled: #4a4d52; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px 20px; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+    h1 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    button { padding: 8px 16px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+    button:disabled { background: var(--disabled); cursor: default; }
+    .status { margin-top: 12px; min-height: 1.4em; color: var(--fg); }
+  </style>
+</head>
+<body>
+  <h1 id="title">StopNBlock</h1>
+  <p id="message"></p>
+  <button id="action">Continue</button>
+  <div class="status" id="status"></div>
+  <script src="lib/exceljs.min.js"></script>
+  <script src="exportFolder.js"></script>
+  <script src="simpDataStore.js"></script>
+  <script src="dialog.js"></script>
+</body>
+</html>

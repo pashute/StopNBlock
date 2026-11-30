@@ -72,13 +72,11 @@ function cleanAdvertiser(text) {
 }
 
 // Called when Block is clicked. Without AI, the four fields come from the Ad Center popup and the
-// overlay. The ad is added to the records first (when "Store in list" is on), and a repeat of the
+// overlay. The ad is added to the records first (when storage is allowed), and a repeat of the
 // same ad only raises its duplicates count. The AI summary is then written into the same record.
 async function recordBlock(details, tabId) {
   const overlay = running.get(tabId)?.adInfo ?? {};
-  const granted = await hasStorage();
-  const { storeAdvertisers } = granted ? await chrome.storage.local.get("storeAdvertisers") : {};
-  const storing = granted && Boolean(storeAdvertisers);
+  const storing = await hasStorage();
 
   let recordId = null;
   if (storing) {
@@ -102,14 +100,12 @@ async function recordBlock(details, tabId) {
   return result;
 }
 
-// What the user has switched on. Storage is "Not-needed" when neither the key nor the list is on.
+// What is set up: the AI key, and whether storage is allowed (the list is always stored with it).
 async function settingsState() {
   const granted = await hasStorage();
-  const stored = granted ? await chrome.storage.local.get(["geminiKey", "storeAdvertisers"]) : {};
+  const stored = granted ? await chrome.storage.local.get("geminiKey") : {};
   const aiKey = Boolean(stored.geminiKey);
-  const storedList = Boolean(stored.storeAdvertisers);
-  const permission = !aiKey && !storedList ? "Not-needed" : granted ? "Yes" : "No";
-  return { aiKey, storedList, permission };
+  return { aiKey, storedList: granted, permission: granted ? "Yes" : "No" };
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

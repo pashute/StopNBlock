@@ -15,23 +15,30 @@ const keyStatusEl = document.getElementById("keyStatus");
 const useAiToggle = document.getElementById("useAiToggle");
 const removeKeyButton = document.getElementById("removeKey");
 const reloadButton = document.getElementById("reloadButton");
-const storeToggle = document.getElementById("storeToggle");
+const storageNoteEl = document.getElementById("storageNote");
+const allowStorageButton = document.getElementById("allowStorage");
 const listButton = document.getElementById("listButton");
 const exportButton = document.getElementById("exportList");
 const folderLineEl = document.getElementById("folderLine");
 const changeFolderButton = document.getElementById("changeFolder");
 
-// The list and the export open in their own tabs: a folder picker or a save would otherwise
-// close this popup.
+// The list opens in its own tab. Export and folder use a small dialog window (dialog.html),
+// because a system dialog would close this popup.
+function openDialog(action) {
+  chrome.windows.create({
+    url: chrome.runtime.getURL(`dialog.html?action=${action}`),
+    type: "popup",
+    width: 440,
+    height: 230,
+    focused: true
+  });
+}
+
 listButton.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("ListUI.html") });
 });
-exportButton.addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("export.html") });
-});
-changeFolderButton.addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("export.html#choose") });
-});
+exportButton.addEventListener("click", () => openDialog("export"));
+changeFolderButton.addEventListener("click", () => openDialog("folder"));
 
 function setStatus(text) {
   statusEl.textContent = text;
@@ -57,24 +64,37 @@ function askForStorage() {
 async function refresh() {
   const granted = await chrome.permissions.contains(PERMISSION);
   const stored = granted
-    ? await chrome.storage.local.get(["geminiKey", "storeAdvertisers", "useAi"])
+    ? await chrome.storage.local.get(["geminiKey", "useAi", "geminiModel"])
     : {};
   const hasKey = Boolean(stored.geminiKey);
 
-  ledEl.classList.toggle("on", hasKey);
-  setKeyButton.textContent = hasKey ? "Change AI Key" : "Set AI Key";
-  keyStatusEl.textContent = hasKey
-    ? "Key saved on this computer only. It is not shared with anyone."
-    : "No key saved. Summaries are skipped.";
-  // "Use AI" is only available with a key. Without one it is disabled and off.
-  useAiToggle.disabled = !hasKey;
-  useAiToggle.checked = hasKey && (stored.useAi ?? true);
-  removeKeyButton.hidden = !(LOG_LEVEL === LogLevel.Debug && hasKey);
-  storeToggle.checked = granted && Boolean(stored.storeAdvertisers);
+  // Without storage nothing can be saved or shown, so everything waits for "Allow storage".
+  storageNoteEl.hidden = granted;
+  for (const control of [startButton, setKeyButton, listButton, exportButton, changeFolderButton]) {
+    control.disabled = !granted;
+  }
 
-  const folder = await exportFolder.load();
+  ledEl.classList.toggle("on", granted && hasKey);
+  setKeyButton.textContent = hasKey ? "Change AI Key" : "Set AI Key";
+  keyStatusEl.textContent = !granted
+    ? "Allow storage first."
+    : hasKey
+      ? "Key saved on this computer only. It is not shared with anyone."
+      : "No key saved. Summaries are skipped.";
+  // "Use AI" is only available with a key. Without one it is disabled and off.
+  useAiToggle.disabled = !granted || !hasKey;
+  useAiToggle.checked = granted && hasKey && (stored.useAi ?? true);
+  removeKeyButton.hidden = !(LOG_LEVEL === LogLevel.Debug && hasKey);
+
+  const folder = granted ? await exportFolder.load() : null;
   folderLineEl.textContent = `Export folder: ${folder ? folder.name : "not set"}`;
 }
+
+allowStorageButton.addEventListener("click", async () => {
+  const granted = await askForStorage();
+  setStatus(granted ? "Storage allowed." : "Storage was not allowed, so StopNBlock cannot save anything.");
+  await refresh();
+});
 
 reloadButton.addEventListener("click", () => {
   chrome.runtime.reload();
@@ -127,21 +147,6 @@ removeKeyButton.addEventListener("click", async () => {
 useAiToggle.addEventListener("change", async () => {
   if (!(await chrome.permissions.contains(PERMISSION))) return;
   await chrome.storage.local.set({ useAi: useAiToggle.checked });
-  await refresh();
-});
-
-storeToggle.addEventListener("change", async () => {
-  if (storeToggle.checked) {
-    const granted = await askForStorage();
-    setStatus(granted ? "Storage permission: granted." : "Storage permission: not granted.");
-    if (!granted) {
-      storeToggle.checked = false;
-      return;
-    }
-  }
-  if (await chrome.permissions.contains(PERMISSION)) {
-    await chrome.storage.local.set({ storeAdvertisers: storeToggle.checked });
-  }
   await refresh();
 });
 

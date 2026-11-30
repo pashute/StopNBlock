@@ -55,6 +55,10 @@
     </div>
     <button class="secondary thin" id="reloadButton">Reload</button>
   </div>
+  <div class="note" id="storageNote" hidden>
+    StopNBlock keeps the blocked-ads list on this computer. Allow storage to use the extension.
+    <button id="allowStorage">Allow storage</button>
+  </div>
   <button id="start">Stop and block this ad</button>
   <div class="shortcut" id="shortcut"></div>
   <div class="status" id="status"></div>
@@ -79,21 +83,19 @@
   </div>
 
   <div class="section">
-    <label><input type="checkbox" id="storeToggle"> Store in list</label>
     <div class="listRow">
-      <button class="secondary" id="listButton">Blocked advertisements list</button>
-      <button class="secondary" id="exportList">Export list</button>
+      <button class="secondary" id="listButton">Show List</button>
+      <button class="secondary" id="exportList">Export...</button>
     </div>
     <div class="folderRow">
       <span id="folderLine">Export folder: not set</span>
-      <button class="secondary thin" id="changeFolder">Change…</button>
+      <button class="secondary thin" id="changeFolder">Change...</button>
     </div>
     <div class="note">Privacy: List is on local storage, not shared with anyone.</div>
   </div>
 
   <script src="logger.js"></script>
   <script src="exportFolder.js"></script>
-  <script src="simpDataStore.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
