@@ -20,7 +20,9 @@ Instructions for the AI during the Task-fix cycle.
   [#{version}]({github issue url}): {issuenum}.{issuename} :: {tasknum}.{taskname} :: {fixnum}.{fixname}
 
   
-  Example: [#1.7.1.1](https://github.com/pashute/StopNBlock/issues/7): 7. UX Cosmetics :: 1. Export file path :: 1. Folder choice
+  The issue name keeps its type: `feature/`, `fix/` or `bug/`.
+
+  Example: [#1.7.1.1](https://github.com/pashute/StopNBlock/issues/7): 7. feature/polish looks :: 1. Export file path :: 1. Folder choice
 
 0.3 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
