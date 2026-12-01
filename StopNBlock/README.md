@@ -28,6 +28,10 @@ The need for access permission to `youtube`, `myadcenter`, and to `adsettings` i
 
 - [ExcelJS](https://github.com/exceljs/exceljs) 4.4.0, MIT License, Copyright (c) 2014-2019 Guyon Roche. It is bundled, unchanged, as `lib/exceljs.min.js` to write the Excel export. The license text is in `lib/exceljs.LICENSE.txt`.
 
+## Developer notes:
+
+- See [Developer Notes](../docs/Development.md) to understand how the program works, and its features.
+
 
 
 

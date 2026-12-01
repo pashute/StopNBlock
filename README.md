@@ -8,3 +8,5 @@ StopNBlock stops a YouTube ad you don't want to watch and sends it to Google's M
 ![StopNBlock popup](docs/imgs/StopNBlock.jpg)
 
 For developers, see [Developer notes](docs/Development.md).
+
+See the [UnLicense](docs/UnLicense.md) document for this app's unrestrictive license donated to the common domain.
