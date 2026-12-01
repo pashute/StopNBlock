@@ -7,5 +7,5 @@
 1.3.1 We always push together with the commit.
 1.3.2 We may commit (and of course push) before testing.
 1.3.3 Always ask for specific approval before committing (approval also implies the push is permitted).
-1.3.4 Advancing the version number is done by the human developer only.
+1.3.4 Advancing the version number is done by the human developer only, outside the Task-Fix Cycle. Inside the Task-Fix Cycle the AI sets the version (see [Task-Fix Cycle](./TaskfixCycle.md)).
 1.3.5 All responses say: `Dev mode - direct on main. manual testing and version setting, commit only after consent. always commit with push`

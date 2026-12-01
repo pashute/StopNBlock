@@ -30,7 +30,7 @@ The automation relies on external interfaces and English labels. A human should 
 - ERROR lines show at every level.
 - The `IMPORTANT` line "v1.0.x  Block called." prints every time Block is clicked, at every level.
 - Where to look: the YouTube page console (F12, Console tab) for the main flow, and the Ad Center frame by choosing it in the console's frame dropdown. The service worker log is under `chrome://extensions` > **Inspect views: service worker**.
-- The app name and version live in `logger.js` (`APP_VERSION`), which all scripts read. `manifest.json` has its own `version` field, which Chrome requires, so update it to the same number.
+- The app name and version live in `logger.js` (`APP_VERSION`), which all scripts read. `manifest.json` has its own `version` field, which Chrome requires, so update it to the same number. The version rule and the commit message format are in [Task-Fix Cycle](./dev/TaskfixCycle.md).
 
 ## Original request
 

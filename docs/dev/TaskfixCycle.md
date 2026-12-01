@@ -17,12 +17,15 @@ Instructions for the AI during the Task-fix cycle.
 0.2 When a Commit message is requested use the following format: 
 
 ```
-  [#{version}]({github issue url}): {issuenum}.{issuename} :: {tasknum}.{taskname} :: {fixnum}.{fixname}
+  [#{version}]({github issue url}): {issuenum}.{issuename} :: {tasknum}.{taskname} :: {subtasknum}.{subtaskname}
 
-  
+  With a followup (fixes after the commit), the version link becomes `[#{version} followup: {fixnum}]({github issue comment link})`. If there is no comment link (the work came from the chat prompt, not a comment), use `{github issue url}` instead.
+
   The issue name keeps its type: `feature/`, `fix/` or `bug/`.
 
-  Example: [#1.7.1.1](https://github.com/pashute/StopNBlock/issues/7): 7. feature/polish looks :: 1. Export file path :: 1. Folder choice
+  Example: [#1.8.4.3](https://github.com/pashute/StopNBlock/issues/8): 8. fix/documentation :: 4. Update internal readme :: 3. Development section moved to external readme
+
+  Example with followup: [#1.8.4.3 followup: 2](https://github.com/pashute/StopNBlock/issues/8): 8. fix/documentation :: 4. Update internal readme :: 3. Development section moved to external readme
 
 0.3 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
@@ -37,7 +40,7 @@ Instructions for the AI during the Task-fix cycle.
 ## Steps (instructions for the AI)
 
 1. Set version: 
-   1.1 Set the version (without asking the human) to `{current major}.{issue}.{task}.{fixnum}`
+   1.1 Set the version (without asking the human) to `{release}.{issue}.{task}.{subtask}`. The release is the major number (`1`), the issue is the minor number, and the patch is `{task}.{subtask}`. A followup keeps the same version.
    1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with the commit message in the format of 2.1.1 (fix item only when available). 
    1.3 Copy to clipboard so he can paste it in textbox.
    1.4 In the chat, tell the commit msg to the user, and instruct to paste. 
