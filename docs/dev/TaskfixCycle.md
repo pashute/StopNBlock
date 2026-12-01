@@ -1,4 +1,4 @@
-# Task-Fix Cycle  v1.0.0
+# Task-Fix Cycle  Last updated in v1.8
 
 Instructions for the AI during the Task-fix cycle.
 
@@ -26,6 +26,11 @@ Instructions for the AI during the Task-fix cycle.
 
 0.4 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
 
+0.5 Main branch: Make everything on the `main` branch.
+
+0.6 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
+
+0.7 When done with taskfix cycle, change to `development cycle mode` see [Development cycle's documentation](./DevelopmentCycle.md).
 
 ## Steps (instructions for the AI)
 

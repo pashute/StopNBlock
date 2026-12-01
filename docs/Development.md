@@ -1,16 +1,9 @@
-# Development version 1.0.0
+# Development documentation  Last updated v1.8
 
 ## 1. Development Instructions
 
-1.1 Make everything on the `main` branch.
-1.2 All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
 
-1.3 Dev mode: (Note: The following is all outside the Task-Fix Cycle.)
-1.3.1 We always push together with the commit.
-1.3.2 We may commit (and of course push) before testing.
-1.3.3 Always ask for specific approval before committing (approval also implies the push is permitted).
-1.3.4 Advancing the version number is done by the human developer only.
-1.3.5 All responses say: `Dev mode - direct on main. manual testing and version setting, commit only after consent. always commit with push`
+See [/docs/dev/DevelopmentCycle.md](./dev/DevelopmentCycle.md)
 
 ## 2. Task-fix Cycle
 
@@ -18,9 +11,9 @@ See [/docs/dev/TaskfixCycle.md](./dev/TaskfixCycle.md)
 
 ## Build and deploy
 
-There are no dependencies and no build step needed. The repository root is the unpacked Manifest V3 extension. Clone the repository and load that folder via `chrome://extensions` > **Developer mode** > **Load unpacked**. After modifying the source, click the extension's reload button there.
+There are no dependencies and no build step needed. The `StopNBlock/` folder in the repository is the unpacked Manifest V3 extension. Clone the repository and load that `StopNBlock/` folder via `chrome://extensions` > **Developer mode** > **Load unpacked**. After modifying the source, click the extension's reload button there.
 
-To distribute the unpacked source, publish a GitHub release containing a ZIP with `manifest.json`, `background.js`, `content.js`, `logger.js`, `popup.html`, `popup.js`, and `LICENSE` at the archive root. The README's main-branch ZIP is also available directly from GitHub.
+To distribute the unpacked source, publish a GitHub release containing a ZIP with the contents of the `StopNBlock/` folder at the archive root: `manifest.json`, `background.js`, `content.js`, `aiAssess.js`, `logger.js`, `popup.html`, `popup.js`, `popup` helpers `exportFolder.js`, `exportWorkbook.js`, `simpDataStore.js`, the list page `ListUI.html` and `listUI.js`, the `lib/` folder (`exceljs.min.js` and `exceljs.LICENSE.txt`), and `LICENSE`. The README's main-branch ZIP is also available directly from GitHub.
 
 To publish to the Chrome Web Store, create a developer account, package the extension files in a ZIP with `manifest.json` at its root, and upload it in the Chrome Web Store Developer Dashboard. Complete the listing, permission justifications, privacy disclosures, and any required review before publishing. Update the README with the actual store URL only after publication.
 

@@ -7,7 +7,7 @@ It stops the video, opens the Google My Ad Center and runs through the block-req
 - It does nothing automatically, only on your initiative during a running ad.
 - It serves as a one-click accessibility shortcut for Google's My Ad Center on YouTube, helping users quickly access and submit feedback on ads that seem offensive or disturbing.
 - It is totally open source. See the [StopNBlock repo on github](https://github.com/pashute/StopNBlock).
-- It is distributed with UnLicense - to the public domain, with no warranty but also no restrictions to use copy or modify. See the [UnLicense](docs/UnLicense) document.
+- It is distributed with UnLicense - to the public domain, with no warranty but also no restrictions to use copy or modify. See the [UnLicense](../docs/UnLicense.md) document.
 - For any questions contact [the developer (@pashute)](mailto:pashute@gmail.com)
 
 
@@ -24,10 +24,10 @@ Note: Chrome shortcuts can be changed at `chrome://extensions/shortcuts`.
 The need for access permission to `youtube`, `myadcenter`, and to `adsettings` is solely for interacting with ad center according to the user's request, while following Google's restrictions. No information is recovered stored or changed by this add-on app. No advertisements are bypassed or any other action other than requesting the Google Ad Center interface upon the user's request. 
 
 
-## Developer notes:
+## Third-party software
 
-- See [Developer Notes](docs/developer.md) to understand how the program works, and its features. 
-- See the [UnLicense](docs/UnLicense.md) document for this app's unrestrictive license donated to the common domain.
+- [ExcelJS](https://github.com/exceljs/exceljs) 4.4.0, MIT License, Copyright (c) 2014-2019 Guyon Roche. It is bundled, unchanged, as `lib/exceljs.min.js` to write the Excel export. The license text is in `lib/exceljs.LICENSE.txt`.
+
 
 
 
