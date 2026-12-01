@@ -29,6 +29,11 @@
     .check { display: block; margin-top: 8px; }
     .keyrow { display: flex; align-items: center; gap: 8px; }
     .keyrow button { flex: 1; margin-top: 0; }
+    .keyrow .thin { flex: none; width: auto; }
+    .keyrow .check { display: flex; align-items: center; gap: 4px; margin: 0 0 0 auto; white-space: nowrap; }
+    .status:empty { display: none; }
+    hr.bar { border: 0; border-top: 1px solid var(--muted); margin: 12px 0; }
+    #start { display: block; width: 66%; margin: 0 auto; padding: 14px 8px; }
     .led { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
     .led.on { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
     #listArea { overflow-x: auto; }
@@ -62,7 +67,9 @@
   <div class="section">
     <div class="keyrow">
       <span class="led" id="led" title="AI key status"></span>
-      <button class="secondary" id="setKey">Set AI Key</button>
+      <button class="secondary thin" id="setKey">Set AI Key</button>
+      <label class="check"><input type="checkbox" id="useAiToggle" disabled> Use AI (15 sec)</label>
+      <button class="secondary thin" id="removeKey" hidden>Remove key</button>
     </div>
     <div class="note">
       Free key: <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>
@@ -72,12 +79,9 @@
       <button id="saveKey">Save key</button>
     </div>
     <div class="note" id="keyStatus"></div>
-    <div class="aiRow">
-      <label class="check"><input type="checkbox" id="useAiToggle" disabled> Use AI (15 sec)</label>
-      <button class="secondary thin" id="removeKey" hidden>Remove key</button>
-    </div>
   </div>
 
+  <hr class="bar">
   <button id="start">Stop and block this ad</button>
   <div class="shortcut" id="shortcut"></div>
   <div class="status" id="status"></div>
