@@ -31,7 +31,7 @@ Instructions for the AI during the Task-fix cycle.
 
 0.4 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
 
-0.5 Main branch: Make everything on the `main` branch.
+0.5 Branch: Check that you are on the correct feature branch for the issue (`git branch --show-current`) before any change. Never merge on your own, unless explicitly instructed to.
 
 0.6 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
 
@@ -40,11 +40,12 @@ Instructions for the AI during the Task-fix cycle.
 ## Steps (instructions for the AI)
 
 1. Set version: 
-   1.1 Set the version (without asking the human) to `{release}.{issue}.{task}.{subtask}`. The release is the major number (`1`), the issue is the minor number, and the patch is `{task}.{subtask}`. A followup keeps the same version.
+   1.1 Check the branch with `git branch --show-current`. Then set the version (without asking the human) to `{release}.{issue}.{task}.{subtask}`. The release is the major number (`1`), the issue is the minor number, and the patch is `{task}.{subtask}`. A followup keeps the same version.
    1.2 Create or overwrite `.git/COMMIT_MSG_DRAFT` with the commit message in the format of 2.1.1 (fix item only when available). 
    1.3 Copy to clipboard so he can paste it in textbox.
    1.4 In the chat, tell the commit msg to the user, and instruct to paste. 
-   1.5 Move on only after consent (Fully comply with 2.2 above):
+   1.5 Confirm the branch and version: With the Task-Fix Cycle header, ask the human to confirm the branch and the version. Do not continue with any other step until the human confirms.
+   1.6 Move on only after consent (Fully comply with 2.2 above):
       1.5.1 With Task-fix cycle header, ask to move on to `step 2. Initiate`.
       1.5.2 Wait for human's specific approval to move on. 
 
@@ -66,4 +67,10 @@ Instructions for the AI during the Task-fix cycle.
 8. Closing issue:
    8.1 Propose closing text: Mention any unclosed tasks and propose remarks for a comment per task if any remarks are needed.
    8.2 Close issue: Upon approval, post the comment, check off the completed task checkboxes to mark them as done, and close the GitHub issue.
+   8.3 Closing a feature: When every task and subtask is checked, and the human instructs the closing:
+      8.3.1 Commit and push the work.
+      8.3.2 Merge the feature branch into `develop` and delete the feature branch, local and remote.
+      8.3.3 Close the GitHub issue.
+      8.3.4 Push `develop` to `main`.
+   8.4 Do not merge, or push to `main`, without that explicit instruction (see 0.5).
 9.  Done: Propose the next open issue to work on, or ask to go back to regular dev mode if there are no open issues.
