@@ -68,6 +68,8 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
   - [ ] 3.7 without `activeTab`. (version 1.10.3.4)
     - Remove `activeTab`.
     - Expected (my view): it should still work. `youtube.com` is in host_permissions, which already allows scripting on YouTube, so `activeTab` is redundant. If it fails, `activeTab` is needed.
+    - Test result (version 1.10.3.4): 3 trials. 2 without site info. 1 without summary. Log: the summary was missing because Gemini answered HTTP 503 (AI timed out, 15 s limit). Two YouTube 404s (`/_/og/bscframe`, `/error?src=404`) come from YouTube's own scripts, not StopNBlock.
+    - Follow-up #1 (same version): re-enabled the step 2 DEBUG lines "ad overlay" and "visit element" in `content.js`, to see why site info is missing.
 
   - [skipped] 3.8 replace with adssettings (ss). Skipped: same reason as 3.4.
 

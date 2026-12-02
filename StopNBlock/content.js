@@ -176,8 +176,8 @@
         "the ad information button"
       );
       const { visitHtml, ...adInfo } = adOverlay();
-      // log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
-      // log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
+      log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
+      log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
       chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
       // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();
