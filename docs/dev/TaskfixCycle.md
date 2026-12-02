@@ -90,7 +90,9 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
       - Use powershell:  `gh issue list --state open --json number,title,url --jq 'min_by(.number)'` 
 
    1.2.2 Confirm the branch and version:
-      1.2.2.1 Under the updated Task-Fix Cycle header, ask the human to confirm the current branch and the future version change: 
+      1.2.2.1 Under the updated Task-Fix Cycle header: 
+      - show the upcoming tasks, starting with this one. 
+      - ask the human to confirm the current branch and the future version change: 
       1.2.2.2 Format: `{release-num}.{issue-num}.{task-num}.{subtask-num}`.
       1.2.2.3 A follow-up round on a task keeps the same version.
          Note: A follow-up round works with a comment in the Github issue, and with
