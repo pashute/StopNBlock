@@ -317,6 +317,7 @@
   }
 
   // Block (and later Close) run ONLY inside the About this ad / Ad Center iframe.
+  // 3.1 (cycle 1, no Ad Center host): should FAIL. The Ad Center frame gets no script, so the block step does not run. 3.2 (add myadcenter): should WORK.
   const isAdCenterFrame = window !== window.top && /\/aboutthisad/i.test(location.pathname);
   const hostname = location.hostname.toLowerCase();
   if (isAdCenterFrame) {

@@ -27,6 +27,7 @@ async function trigger(tab, source) {
   try {
     await setBadge(tab.id, "");
     await chrome.scripting.executeScript({
+      // 3.1 (cycle 1): should FAIL for the Ad Center frame if its host is not granted. Frames on youtube.com still run.
       target: { tabId: tab.id, allFrames: true },
       func: (source) => {
         globalThis.__stopNBlockStarted = false;
