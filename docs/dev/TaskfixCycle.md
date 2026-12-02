@@ -10,56 +10,60 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
 
 0.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the following header (line after line) in each and every reply.
 
-  ```
-  Task-Fix HumandAI Cycle [#{version}]({github issue url}) {issuename}  
-  Task: {tasknum}.{taskname},  Step {stepnum}.{stepname}.  Follow-up #{fixnum}.{fixname}
-  ```
+`# Task-Fix HumandAI Cycle [#{version}]({github issue url}) {issuename}`
+`- Task: {tasknum}.{taskname},  Step {stepnum}.{stepname}.  Follow-up #{fixnum}.{fixname}`
+
 
 - The fix details (`Follow-up #{fixnum}.{fixname}`) are listed only once they are available, after a fix was defined in the initiation step (#2). Until then, omit the fix details.
 
-0.8 New Issue: When a new issue was requested:
-0.8.1 Discuss new issue:
-   0.8.1.1 Issue name and details.
-   0.8.1.2 Check previous related issues and tasks for context.
+0.2 New Issue: When a new issue was requested:
+0.2.1 Discuss new issue:
+   0.2.1.1 Issue name and details.
+   0.2.1.2 Check previous related issues and tasks for context.
 
-0.8.2 issue and branch
-   0.8.2.1  Create the new issue in Github
-   0.8.2.2 Verify that develop branch code is all committed.
+0.2.2 issue and branch
+   0.2.2.1  Create the new issue in Github
+   0.2.2.2 Verify that develop branch code is all committed.
       If not stop, and discuss with developer. 
-   0.8.2.3 Branch feature or bug (i.e. `feature/useless`) from develop
+   0.2.2.3 Branch feature or bug (i.e. `feature/useless`) from develop
 
 
-0.2 When a Commit message is requested use the following format:
+0.3 When a Commit message is requested use the following formats:
 
-```[#{version}]({github issue url}): {issuenum}.{issuename} :: {tasknum}.{taskname} :: {subtasknum}.{subtaskname}```
+  0.3.1 If we are working on a task or subtask with no follow-up:
 
-  0.2.1 Follow-up tasks: When there is  a follow-up fix (a fix of the task, after the task was completed and committed), the version link becomes `[#{version} follow-up: {fixnum}]({github issue comment link})`. If there is no comment link, (when the work came from the chat prompt, not from a comment), use `{github issue url}` instead.
+   `[#{version}]({github issue url}): {issuenum}.{issuename} :: {tasknum}.{taskname} :: {subtasknum}.{subtaskname}`
 
-  0.2.2 The issue name keeps its type: `feature/` or `bug/`, ie. `feature/useless` or `bug/yuch`
+  0.3.2 Follow-up tasks: When there is  a follow-up fix (a fix of the task, after the task was completed and committed), the version link becomes 
+  
+  `[#{version} follow-up: {fixnum}]({github issue comment link})`
+  
+  0.3.3 If there is no comment link, (when the work came from the chat prompt, not from a comment), use `{github issue url}` instead.
 
-  Example: [#1.8.4.3](https://github.com/pashute/StopNBlock/issues/8): 8. fix/documentation :: 4. Update internal readme :: 3. Development section moved to external readme
+  0.3.4 The issue name keeps its type: `feature/...` or `bug/...`, ie. `feature/useless` or `bug/yuch`
+
+  Example working on task: 
+  `[#1.8.4.3](https://github.com/pashute/StopNBlock/issues/8): 8. bug/documentation :: 4. Update internal readme :: 3. Development section moved to external readme`
 
   Example with follow-up: 
-  ```
-  [#1.8.4.3 follow-up: 2](https://github.com/pashute/StopNBlock/issues/8#issuecomment-123456): 8. fix/something 
-  4. Some task :: 3. A subtask   
-  Follow-up 2. A follow-up issue.
+  `[#1.8.4.3 follow-up: 2](https://github.com/pashute/StopNBlock/issues/8#issuecomment-123456): 8. fix/something`
+  `4. Some task :: 3. A subtask  ::  Follow-up 2. A follow-up issue.`
 ```
 
-0.3 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
+0.4 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
-0.4 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
+0.5 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
 
-0.5 Branch: Check that you are on the correct feature branch for the issue (`git branch --show-current`) before any change. Never merge on your own, unless explicitly instructed to.
+0.6 Branch: Check that you are on the correct feature branch for the issue (`git branch --show-current`) before any change. Never merge on your own, unless explicitly instructed to.
 
-0.6 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
+0.7 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
 
 
 ## Steps (instructions for the AI)
 
 1. Set version:
 
-1.1 For new issue: create issue and branch
+1.1 For a new issue: create issue and branch
 
    1.1.1 Discuss new issue:
       1.1.1.1 Issue name and details.
@@ -80,15 +84,15 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
       - Use powershell: `git branch --show-current`.
       - Use powershell:  `gh issue list --state open --json number,title,url --jq 'min_by(.number)'` 
 
-   1.2 Confirm the branch and version:
-      1.2.1 Under the updated Task-Fix Cycle header, ask the human to confirm the current branch and the future version change: 
-      1.2.2 Format: `{release-num}.{issue-num}.{task-num}.{subtask-num}`.
-      1.2.3 A follow-up round on a task keeps the same version.
+   1.2.2 Confirm the branch and version:
+      1.2.2.1 Under the updated Task-Fix Cycle header, ask the human to confirm the current branch and the future version change: 
+      1.2.2.2 Format: `{release-num}.{issue-num}.{task-num}.{subtask-num}`.
+      1.2.2.3 A follow-up round on a task keeps the same version.
          Note: A follow-up round works with a comment in the Github issue, and with
          an indexed link to the comment in the commit message. (See below)
          i.e. `[follow-up #3]({issue comment url})`
 
-      1.2.4 Do not continue with any other step until the human confirms.
+      1.2.2.4 Do not continue with any other step until the human confirms.
   
    1.3 Set the version (without asking the human):
       1.3.1 Set the version in the manifest file.
@@ -98,7 +102,7 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
       1.4.1 Under the `task-fix cycle` header, ask to move on to `step 2. Initiate`.
       1.4.2 Wait for human's specific approval to move on.
 
-   1.3 Create or overwrite `.git/COMMIT_MSG_DRAFT` 
+   1.5 Create or overwrite `.git/COMMIT_MSG_DRAFT` with the commit msg. (see 0.3.1 or 0.3.2 above)
 
 
 1. Initiate: Discuss the task and planned fix.
@@ -107,7 +111,7 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
 
 2. Fix: 
    3.1 Commit msg prep: Update the `.git/COMMIT_MSG_DRAFT`
-      3.1.1 Format: `[#{version} {followup?}]({issue or comment  url}) {brief fix headline}`
+      3.1.1 Format: the commit message format in 0.2 (with the follow-up link when there is a follow-up).
    3.2 Implement the agreed-upon fixes.
    3.3 Discuss fixed: Discuss what was done.
    3.4 Checkmark task as done. Ask to move on to test.
