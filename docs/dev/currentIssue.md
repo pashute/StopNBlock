@@ -57,28 +57,19 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
       - Add `youtube.com` in manifest
       - Test result (version 1.10.3.2): Stop does nothing. Badge ERR. Service worker log: chrome.scripting undefined, because scripting was not in the manifest. Expected for this cycle.
 
-  - [ ] 3.3 only `youtube` with script and tab. (version 1.10.3.3) 
-    - Add `activeTab`, `scripting` - may work
+  - [v] 3.3 only `youtube` with script and tab. (version 1.10.3.3) Works? [v]
+    - Add `activeTab`, `scripting`.
+    - Test result: shortcut key ran. No badge error. Marked on the list. Full ad info captured (advertiser, location, website, summary).
 
-  - from here and on we are testing with script and tab. Not a question ifnt  
-  - [ ] 3.4 `youtube` with `myadcenter`,  Should work. 
-    - Add `myadcenter.google.com` 
+  - [skipped] 3.4 `youtube` with `myadcenter`. Skipped: 3.3 already captured all the info, and Gemini's answer matched. No need to narrow the ad-center hosts further.
+  - [skipped] 3.5 `myad adset, no youtube.com`. Skipped: same reason as 3.4.
+  - [skipped] 3.6 myad youtube and adset (no ss). Skipped: same reason as 3.4.
 
-  - [ ] 3.5 `myad adset, no youtube.com` (no ss): - may work
-      - Add `adsettings.google.com` 
-      - Remove `youtube.com`,  
+  - [ ] 3.7 without `activeTab`. (version 1.10.3.4)
+    - Remove `activeTab`.
+    - Expected (my view): it should still work. `youtube.com` is in host_permissions, which already allows scripting on YouTube, so `activeTab` is redundant. If it fails, `activeTab` is needed.
 
-  - [ ] 3.6 myad youtube and adset (no ss): - will probably work 
-      - Add `youtube.com`
-  
-  - [ ] 3.7 without `activeTab` if 3.6 (or 3.8 works) try without activeTab. 
-      - Remove `activeTab`  - should fail. 
-
-  - [ ] 3.8 replace with adsset (ss, no adset) - prob same.
-  - add `activeTab`, 
-  - add `adssettings.google.com`
-  - remove `adsetingings.google.com`
-  
+  - [skipped] 3.8 replace with adssettings (ss). Skipped: same reason as 3.4.
 
   - [ ] 3.9 Cleanup 
     - a. Remove the unnecessary checks and debug lines from the code.
