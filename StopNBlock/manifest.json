@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "StopNBlock",
   "version": "1.10.3.4",
-  "description": "Stop and request block of YouTube ad.",
+  "description": "Stop and request block of YouTube ads. Keeps a list of each blocked ad with its advertiser and site.",
   "permissions": ["scripting", "storage"],
   "host_permissions": [
     "*://*.youtube.com/*",
