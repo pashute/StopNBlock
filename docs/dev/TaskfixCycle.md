@@ -60,17 +60,24 @@ Instructions for the AI during the Task-fix cycle.
    5.3 Test step header: In each response heading, add the test-step number and name.
    5.4 Test step follow-up: For each test step, discuss the results and cycle through any changes due, following the current test step discussion.
    5.5 If major changes are needed, propose a new plan and ask the human to decide whether to update the plans and commit (and push) or first complete the new fixes.
-6. Commit (human): Once all test steps have been completed successfully:
-   6.1 Give the human a commit summary of the fix.
-   6.2 Request that the human commit.
-7. Moving on: Get approval to move on to the next task. Re-iterate that all testing and commits are done by the human only.
+6. Commit: Once all test steps have been completed successfully:
+   6.1 If there is no problem, commit and push the fix.
+   6.2 If there is a problem, stop and report it to the human instead of committing.
+7. Moving on: Get approval to move on to the next task. Testing is only done by the human. No automated testing should be written or run by the AI unless explicitly requested by the human developer.
 8. Closing issue:
    8.1 Propose closing text: Mention any unclosed tasks and propose remarks for a comment per task if any remarks are needed.
    8.2 Close issue: Upon approval, post the comment, check off the completed task checkboxes to mark them as done, and close the GitHub issue.
    8.3 Closing a feature: When every task and subtask is checked, and the human instructs the closing:
-      8.3.1 Commit and push the work.
+      8.3.1 If there is no problem, commit and push the work. If there is a problem, stop and report it instead.
       8.3.2 Merge the feature branch into `develop` and delete the feature branch, local and remote.
       8.3.3 Close the GitHub issue.
-      8.3.4 Push `develop` to `main`.
-   8.4 Do not merge, or push to `main`, without that explicit instruction (see 0.5).
+      8.3.4 Once off the feature branch, the status line in the chat is: `Version: [v{major.minor}]({github issue url}): Feature and branch closed`
+   8.4 Stay in the Task-Fix Cycle, with the current version, until the human decides:
+      8.4.1 1a: push `develop` to `main`, then return to the `develop` branch and the Development Cycle.
+      8.4.2 1b: skip merging `develop` into `main`.
+   8.5 After 1a or 1b, ask the human which of these to do next:
+      8.5.1 Go on to the next issue: list all open issues.
+      8.5.2 Create a new issue with instructions from the developer.
+      8.5.3 Go back to the Development Cycle, with no open issues.
+   8.6 Do not merge, or push to `main`, without that explicit instruction (see 0.5).
 9.  Done: Propose the next open issue to work on, or ask to go back to regular dev mode if there are no open issues.
