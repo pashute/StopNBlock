@@ -1,15 +1,11 @@
 {
   "manifest_version": 3,
   "name": "StopNBlock",
-  "version": "1.10.2.1",
+  "version": "1.10.2.2",
   "description": "Stop and request block of YouTube ad.",
-  "permissions": ["activeTab", "scripting"],
-  "optional_permissions": ["storage"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
     "*://*.youtube.com/*",
-    "*://adsettings.google.com/*",
-    "*://adssettings.google.com/*",
-    "*://myadcenter.google.com/*",
     "https://generativelanguage.googleapis.com/*"
   ],
   "action": {
