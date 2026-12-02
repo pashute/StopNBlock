@@ -73,6 +73,7 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
     - Follow-up #2 result: WARN "site info missing: no visit element found on the ad overlay" printed in the YouTube tab console at Warn level. Waiting for the "ad overlay" DEBUG line from the same ad.
     - Follow-up #4 (same version): test timing. Wait 2 s before reading the ad overlay, in case the "Visit site" control renders late.
     - Follow-up #5 (same version): replaced the fixed 2 s wait with a retry. Read the overlay, and if the site is missing, retry every 200 ms for up to 2 s. The DEBUG line shows the time taken and whether the site was found.
+    - Follow-up #5 result: 1 ad, summary shown (Ghosthack audio ad), no site-info WARN. The "ad overlay" DEBUG line was not in the paste, so the timing is not confirmed yet. Other console lines are from YouTube and Google (404s, a report-only CSP notice, consent and ad-tracking fetches), not StopNBlock.
 
   - [skipped] 3.8 replace with adssettings (ss). Skipped: same reason as 3.4.
 
