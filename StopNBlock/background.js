@@ -12,7 +12,6 @@ async function setBadge(tabId, text) {
 
 async function trigger(tab, source) {
   if (!tab?.id || !tab.url) return;
-  // log("DEBUG", `[trigger] ${APP_NAME} v${APP_VERSION} triggered by ${source} on tab ${tab.id}`);
 
   const hostname = new URL(tab.url).hostname.toLowerCase();
   if (hostname !== "youtube.com" && !hostname.endsWith(".youtube.com")) {
@@ -27,7 +26,6 @@ async function trigger(tab, source) {
   try {
     await setBadge(tab.id, "");
     await chrome.scripting.executeScript({
-      // 3.1 (cycle 1): should FAIL for the Ad Center frame if its host is not granted. Frames on youtube.com still run.
       target: { tabId: tab.id, allFrames: true },
       func: (source) => {
         globalThis.__stopNBlockStarted = false;

@@ -65,8 +65,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
   - [skipped] 3.5 `myad adset, no youtube.com`. Skipped: same reason as 3.4.
   - [skipped] 3.6 myad youtube and adset (no ss). Skipped: same reason as 3.4.
 
-  - [ ] 3.7 without `activeTab`. (version 1.10.3.4)
+  - [v] 3.7 without `activeTab`. (version 1.10.3.4) Works? [v]
     - Remove `activeTab`.
+    - Result: works. The 15:18 log shows the site, advertiser and Block called without `activeTab`. `activeTab` removed for good.
     - Expected (my view): it should still work. `youtube.com` is in host_permissions, which already allows scripting on YouTube, so `activeTab` is redundant. If it fails, `activeTab` is needed.
     - Test result (version 1.10.3.4): 3 trials. 2 without site info. 1 without summary. Log: the summary was missing because Gemini answered HTTP 503 (AI timed out, 15 s limit). Two YouTube 404s (`/_/og/bscframe`, `/error?src=404`) come from YouTube's own scripts, not StopNBlock.
     - Follow-up #1 (same version): re-enabled the step 2 DEBUG lines "ad overlay" and "visit element" in `content.js`, to see why site info is missing.
@@ -78,10 +79,10 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
   - [skipped] 3.8 replace with adssettings (ss). Skipped: same reason as 3.4.
 
-  - [ ] 3.9 Cleanup 
-    - a. Remove the unnecessary checks and debug lines from the code.
-    - b. Change back to warn mode.  
-  - [ ] 3.10 Update the final list. with minimum that works. 
+  - [v] 3.9 Cleanup 
+    - a. [v] Removed the debug helpers, commented DEBUG lines and test notes. Kept the step 2 overlay DEBUG line (silent at Warn).
+    - b. [v] Log level set back to Warn.
+  - [v] 3.10 Update the final list. with minimum that works. 
 - [ ] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`.
 - [ ] 5. Store listing text: short and long description, category, language.
 - [ ] 6. Graphics: 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
@@ -94,7 +95,6 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 ## 2.1.3 Permissions text
 
 - `storage`: Secure Chrome Local Storage for stored list and optional API key.
-- `activeTab`: reads the YouTube tab you are on when you press Stop and block.
 - `youtube.com`, `adsettings.google.com`, `myadcenter.google.com`: retrieving advertisement info.
 - `scripting`: for running the ad retrieval process.
 - `generativelanguage.googleapis.com`: for AI summary.

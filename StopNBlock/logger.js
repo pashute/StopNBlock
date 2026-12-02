@@ -11,7 +11,7 @@
   //   LogLevel.Warn  = IMPORTANT + ERROR + WARN
   //   LogLevel.Debug = IMPORTANT + ERROR + WARN + DEBUG
   const LogLevel = Object.freeze({ Error: "ERROR", Warn: "WARN", Debug: "DEBUG" });
-  const LOG_LEVEL = LogLevel.Debug; // Default should be .Warn (set back before release)
+  const LOG_LEVEL = LogLevel.Warn; // Default should be .Warn
 
   const RANK = { ERROR: 1, WARN: 2, DEBUG: 3 };
 

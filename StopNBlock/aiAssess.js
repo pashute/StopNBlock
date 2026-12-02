@@ -15,7 +15,6 @@
 
   // Finds a working Gemini model online: lists the models this key can use and picks a Flash model.
   async function findWorkingModel(key, signal) {
-    // 3.1 (cycle 1): generativelanguage is kept, so this should WORK. Without it the AI summary is skipped.
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
       headers: { "x-goog-api-key": key },
       signal
