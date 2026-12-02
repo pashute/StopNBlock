@@ -175,16 +175,17 @@
         )].find(visible),
         "the ad information button"
       );
-      // Read the overlay; if the "Visit site" control is not there yet, retry every 200 ms for up to 2 s.
+      // Read the overlay; if the site is not there yet, retry every 200 ms for up to 2 s.
+      // The site counts as found when adOverlay() returns one (from the "Visit" control or a website line).
       const readStart = Date.now();
       let overlay = adOverlay();
-      while (!overlay.visitHtml && Date.now() - readStart < 2000) {
+      while (!overlay.site && Date.now() - readStart < 2000) {
         await delay(200);
         overlay = adOverlay();
       }
       const { visitHtml, ...adInfo } = overlay;
-      log("DEBUG", `[step2] ad overlay (${Date.now() - readStart} ms, site ${visitHtml ? "found" : "missing"}): ${JSON.stringify(adInfo)}`);
-      if (!visitHtml) log("WARN", "[step2] site info missing: no visit element found on the ad overlay.");
+      log("DEBUG", `[step2] ad overlay (${Date.now() - readStart} ms, site ${adInfo.site ? "found" : "missing"}): ${JSON.stringify(adInfo)}`);
+      if (!adInfo.site) log("WARN", `[step2] site info missing. Visit element: ${visitHtml ? "found" : "not found"}.`);
       chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
       // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();

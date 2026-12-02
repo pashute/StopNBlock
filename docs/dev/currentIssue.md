@@ -74,6 +74,7 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
     - Follow-up #4 (same version): test timing. Wait 2 s before reading the ad overlay, in case the "Visit site" control renders late.
     - Follow-up #5 (same version): replaced the fixed 2 s wait with a retry. Read the overlay, and if the site is missing, retry every 200 ms for up to 2 s. The DEBUG line shows the time taken and whether the site was found.
     - Follow-up #5 result: 1 ad, summary shown (Ghosthack audio ad), no site-info WARN. The "ad overlay" DEBUG line was not in the paste, so the timing is not confirmed yet. Other console lines are from YouTube and Google (404s, a report-only CSP notice, consent and ad-tracking fetches), not StopNBlock.
+    - Follow-up #6 (same version): log 15:13 (docs/logs/www.youtube.com-1796217273993.log). Ad overlay read took 2137 ms and the site was 555.co.il, but the WARN said site missing. Cause: the retry and WARN checked the Visit control, not the site; adOverlay() had found the site from a website line. Fixed: retry and WARN now check the site.
 
   - [skipped] 3.8 replace with adssettings (ss). Skipped: same reason as 3.4.
 
