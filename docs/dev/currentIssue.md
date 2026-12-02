@@ -83,9 +83,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
     - a. [v] Removed the debug helpers, commented DEBUG lines and test notes. Kept the step 2 overlay DEBUG line (silent at Warn).
     - b. [v] Log level set back to Warn.
   - [v] 3.10 Update the final list. with minimum that works. 
-- [ ] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`.
+- [v] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`. Icons: one 128 PNG used for all three sizes (16 and 48 to come if wanted). Icon and screenshots moved into the package (`StopNBlock/icons/`, `StopNBlock/images/`).
 - [ ] 5. Store listing text: short and long description, category, language.
-- [ ] 6. Graphics: 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
+- [v] 6. Graphics (files in place: `StopNBlock/images/screenshot1280.png`, `screenshot640.png`): 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
 - [ ] 7. Single-purpose statement.
 - [ ] 8. Data-usage disclosures in the dashboard (non-trader).
 - [ ] 9. Release ZIP from the `StopNBlock/` folder only; confirm `LOG_LEVEL` is `Warn`.
