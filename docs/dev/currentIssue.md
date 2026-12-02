@@ -87,6 +87,7 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 - [ ] 8. Data-usage disclosures in the dashboard (non-trader).
 - [ ] 9. Release ZIP from the `StopNBlock/` folder only; confirm `LOG_LEVEL` is `Warn`.
 - [ ] 10. Upload, submit for review, then put the store URL in the README.
+- [v] Unrelated cosmetics fix: git line-ending warnings removed (core.autocrlf set to false for this repo only; no file content changed).
 
 ## 2.1.3 Permissions text
 
