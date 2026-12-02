@@ -92,6 +92,15 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 - [ ] 10. Upload, submit for review, then put the store URL in the README.
 - [v] Unrelated cosmetics fix: git line-ending warnings removed (core.autocrlf set to false for this repo only; no file content changed).
 
+## Extra tasks
+
+- [v] Icons: 16 and 48 px made from the 128 px icon. Manifest uses them.
+- [v] Icon and screenshots moved into the package (`StopNBlock/icons/`, `StopNBlock/images/`).
+- [v] `docs/delivery/info.md`: store listing, single purpose, data disclosure (text as written by the developer).
+- [ ] Review the contradictions flagged in `docs/delivery/info.md` (claim at line 17 vs `aiAssess.js:85`). No changes until approved.
+- [ ] Approve or edit `docs/delivery/long-description-proposal.md`.
+- [ ] Privacy policy URL for the dashboard (README privacy section).
+
 ## 2.1.3 Permissions text
 
 - `storage`: Secure Chrome Local Storage for stored list and optional API key.
