@@ -55,8 +55,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
   
   - [ ] 3.2 only `youtube` no script and tab. 
       - Add `youtube.com` in manifest
+      - Test result (version 1.10.3.2): Stop does nothing. Badge ERR. Service worker log: chrome.scripting undefined, because scripting was not in the manifest. Expected for this cycle.
 
-  - [ ] 3.3 only `youtube` with script and tab. 
+  - [ ] 3.3 only `youtube` with script and tab. (version 1.10.3.3) 
     - Add `activeTab`, `scripting` - may work
 
   - from here and on we are testing with script and tab. Not a question ifnt  
