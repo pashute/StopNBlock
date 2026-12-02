@@ -4,8 +4,8 @@
   "version": "1.10.3.4",
   "description": "Stop and request block of YouTube ads. Keeps a list of each blocked ad with its advertiser and site.",
   "icons": {
-    "16": "icons/icon_stopnblock.png",
-    "48": "icons/icon_stopnblock.png",
+    "16": "icons/icon_stopnblock_16.png",
+    "48": "icons/icon_stopnblock_48.png",
     "128": "icons/icon_stopnblock.png"
   },
   "permissions": [

@@ -8,7 +8,7 @@
   // Statuses that mean the key cannot use the stored model.
   const ACCESS_FAILED = [403, 404];
 
-  // Storage is an optional permission: it is only ever requested from the popup.
+  // Storage is now built in, therefore a required permission
   async function hasStorage() {
     return chrome.permissions.contains({ permissions: ["storage"] });
   }
