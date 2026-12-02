@@ -10,8 +10,18 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
 ## Tasks
 
+- [ ] 0. repeats (for future use)
+    a. check if feature exists with other name.  
+    b. check which issue it was defined. 
+    c. if not, for future use,  create new issue 11 repeats 
+      a. on repeat (key: advertiser site advertisement) increase repeats. 
+      b, store it
+      c. show in table
+      d. export it. 
+
+
 - [v] 1. Privacy policy page: what is sent to Gemini for the AI summary (only with a key and "Use AI"), and what stays local.
-- [ ] 2. Permission justifications.
+- [v] 2. Permission justifications.
   - [ ] 2.1 File text.
     - [v] 2.1.1 Create the file: `docs/permissions.md`.
     - [v] 2.1.2 Make the file with the text below.
@@ -20,14 +30,60 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
 
 - [ ] 3. Testing stage: cycles.
-  - [v] 3.1 Cycle 1: remove from the manifest `adsettings.google.com`, `adssettings.google.com`, `myadcenter.google.com`. Kept: `youtube.com`, `generativelanguage.googleapis.com`, `storage`, `activeTab`, `scripting`.
-    - [ ] 3.1.1 Test instructions: a. Reload StopNBlock; version shows 1.10.3.1. b. Block one ad; the Ad Center step should fail. c. Show List and Export... show the ad.
-  - [ ] 3.2 Cycle 2: add `myadcenter.google.com`.
-  - [ ] 3.3 Cycle 3: add `adsettings.google.com`.
-  - [ ] 3.4 Cycle 4: add `adssettings.google.com`.
-  - [ ] 3.5 Remove the unnecessary checks from the code.
-  - [ ] 3.6 Update the final list.
-- [ ] 4. Manifest: add `icons` (16, 48, 128) and a fuller `description`.
+  - [ ] test prep: 
+    Notes: we are not testing `generativelanguage.googleapis.com`, nore `storage`. 
+    - we are mainly testing 4 and maybe 6:  youtube, myadcenter, (adssettings or adsettings with pref to ads (double s)). [activeTab, scripting]
+    Gemini answer: 
+    ```
+      adssettings.google.com (with two ss) is the older one.
+
+      Google introduced adssettings.google.com as the original "Ads Settings" portal (around 2012,  replacing the older Google Ads Preferences Manager), and later registered adsettings.google.com (with one s) as a convenience/typo-catching redirect alias before replacing both with myadcenter.google.com in 2022.
+    ```
+    a. [ ] comment off with double slash all old debug severity messages if any. 
+    b. [ ] set Log level to DEBUG 
+    c. [ ] if possible set up an api call that checks that permission was removed, and not cached from previous calls on chrome. 
+    d. [ ] and for each cycle set up a success or fail message at the end and a first expected fail message. version will tell us cycle number. 
+    d. Test instructions given to developer [v]: Reload app. see version. Block ad. Show list. Find ad. in storage, and  show log. 
+    e. No cycles tested yet. Cleared them all. 
+  
+  - [ ] 3.1 no ad permissions. Check that permissions are removed at all. 
+       - Remove ALL permissions except ai and storage. 
+       - should fail. if not perhaps its cached.  Remove sagoae
+      - Remove `adsettings.google.com`, `adssettings.google.com`,
+      - Remove `myadcenter.google.com`,  `activeTab`, `scripting`
+      - Test result (version 1.10.3.1): shortcut key did nothing. Stop and block button did nothing. No WARN or DEBUG messages in the log. Nothing shown in the app. No red error badge on the Chrome toolbar icon. Not checked further.
+  
+  - [ ] 3.2 only `youtube` no script and tab. 
+      - Add `youtube.com` in manifest
+
+  - [ ] 3.3 only `youtube` with script and tab. 
+    - Add `activeTab`, `scripting` - may work
+
+  - from here and on we are testing with script and tab. Not a question ifnt  
+  - [ ] 3.4 `youtube` with `myadcenter`,  Should work. 
+    - Add `myadcenter.google.com` 
+
+  - [ ] 3.5 `myad adset, no youtube.com` (no ss): - may work
+      - Add `adsettings.google.com` 
+      - Remove `youtube.com`,  
+
+  - [ ] 3.6 myad youtube and adset (no ss): - will probably work 
+      - Add `youtube.com`
+  
+  - [ ] 3.7 without `activeTab` if 3.6 (or 3.8 works) try without activeTab. 
+      - Remove `activeTab`  - should fail. 
+
+  - [ ] 3.8 replace with adsset (ss, no adset) - prob same.
+  - add `activeTab`, 
+  - add `adssettings.google.com`
+  - remove `adsetingings.google.com`
+  
+
+  - [ ] 3.9 Cleanup 
+    - a. Remove the unnecessary checks and debug lines from the code.
+    - b. Change back to warn mode.  
+  - [ ] 3.10 Update the final list. with minimum that works. 
+- [ ] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`.
 - [ ] 5. Store listing text: short and long description, category, language.
 - [ ] 6. Graphics: 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
 - [ ] 7. Single-purpose statement.
@@ -37,9 +93,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
 ## 2.1.3 Permissions text
 
-- `storage`: Secure Chrome Local Storage store for stored list and optional API key.
+- `storage`: Secure Chrome Local Storage for stored list and optional API key.
 - `activeTab`: reads the YouTube tab you are on when you press Stop and block.
-- `youtube.com`, `adsettings`, `myadcenter.google.com`: retrieving advertisement info.
+- `youtube.com`, `adsettings.google.com`, `myadcenter.google.com`: retrieving advertisement info.
 - `scripting`: for running the ad retrieval process.
 - `generativelanguage.googleapis.com`: for AI summary.
 

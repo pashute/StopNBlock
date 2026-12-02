@@ -1,4 +1,4 @@
-# Task-Fix Cycle  Last updated in v1.10.1.0 (undocumented)
+# Task-Fix Cycle  Last updated in v1.10.3.0 (undocumented)
 
 Instructions for the AI during the Task-fix cycle.
 
@@ -62,6 +62,10 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
 0.6 Branch: Check that you are on the correct feature branch for the issue (`git branch --show-current`) before any change. Never merge on your own, unless explicitly instructed to.
 
 0.7 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
+
+0.8 Please use [v] to mark done. Rather than [x]. Write [skipped] or [failed] in those cases.
+
+0.9 At the end of each task add: Works? [ ].
 
 
 ## Steps (instructions for the AI)

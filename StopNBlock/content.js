@@ -48,14 +48,14 @@
       (element.childElementCount === 0 && pattern.test(element.textContent || ""))
     );
     // log("DEBUG", `[${step}] DEBUG: ${matches.length} element(s) matching ${pattern}`);
-    matches.slice(0, 15).forEach((element) => {
-      log("DEBUG", `[${step}] DEBUG match`, {
-        visible: visible(element),
-        ...describe(element),
-        ariaLabel: element.getAttribute("aria-label"),
-        clickableAncestor: element.closest('button, [role="button"], a')?.outerHTML.slice(0, 300) ?? null
-      });
-    });
+    // matches.slice(0, 15).forEach((element) => {
+    //   log("DEBUG", `[${step}] DEBUG match`, {
+    //     visible: visible(element),
+    //     ...describe(element),
+    //     ariaLabel: element.getAttribute("aria-label"),
+    //     clickableAncestor: element.closest('button, [role="button"], a')?.outerHTML.slice(0, 300) ?? null
+    //   });
+    // });
   }
 
   // Ad headline and website, read from the YouTube player's ad overlay.
@@ -176,8 +176,8 @@
         "the ad information button"
       );
       const { visitHtml, ...adInfo } = adOverlay();
-      log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
-      log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
+      // log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
+      // log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
       chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
       // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();
