@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StopNBlock",
-  "version": "1.10.3.4",
+  "version": "1.10.5.1",
   "description": "Stop and request block of YouTube ads. Keeps a list of each blocked ad with its advertiser and site.",
   "icons": {
     "16": "icons/icon_stopnblock_16.png",

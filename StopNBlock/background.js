@@ -96,6 +96,7 @@ async function recordBlock(details, tabId) {
     overlayText: overlay.overlayText
   });
   if (recordId && result.summary) await simpDataStore.updateSummary(recordId, result.summary);
+  if (recordId && result.suspected?.length) await simpDataStore.updateSuspected(recordId, result.suspected.join(", "));
   return result;
 }
 

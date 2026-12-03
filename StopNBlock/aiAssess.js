@@ -42,7 +42,20 @@
     });
   }
 
-  // The reply is JSON with four keys. If it is not JSON, the whole text is used as the summary.
+  // The only keywords the AI may return for "suspected".
+  const SUSPECT_KEYWORDS = [
+    "Lewd", "Violent", "Rival", "Religion", "Politics", "AI Figures", "AI Narrated",
+    "Fake Product", "AI Video", "Advice", "Repeated", "Unscientific", "Opinion", "Revision"
+  ];
+
+  // Keeps only the words from the list, in the list's spelling. Any other word is dropped.
+  function parseSuspected(value) {
+    if (!Array.isArray(value)) return [];
+    const found = value.map((word) => SUSPECT_KEYWORDS.find((k) => k.toLowerCase() === String(word).trim().toLowerCase()));
+    return [...new Set(found.filter(Boolean))];
+  }
+
+  // The reply is JSON with six keys. If it is not JSON, the whole text is used as the summary.
   function parseReply(text) {
     try {
       const data = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
@@ -52,10 +65,11 @@
         location: clean(data.location),
         site: clean(data.site),
         headline: clean(data.headline),
-        summary: clean(data.summary)
+        summary: clean(data.summary),
+        suspected: parseSuspected(data.suspected)
       };
     } catch {
-      return { advertiser: null, location: null, site: null, headline: null, summary: text.trim() || null };
+      return { advertiser: null, location: null, site: null, headline: null, summary: text.trim() || null, suspected: [] };
     }
   }
 
@@ -75,7 +89,7 @@
 
     const prompt =
       "The text below is JSON, scraped from the Ad Center popup and the YouTube ad overlay.\n" +
-      "Reply with JSON only, with five keys: advertiser, location, site, headline, summary.\n" +
+      "Reply with JSON only, with six keys: advertiser, location, site, headline, summary, suspected.\n" +
       "\"advertiser\": the advertiser's name from \"paidForBy\". The words \"Paid for by\" are not part of " +
       "the name, so leave them out. For example, \"Paid for by Chesmint Ltd.\" gives \"Chesmint Ltd.\".\n" +
       "\"location\": the advertiser's location from the Ad Center popup. Otherwise null.\n" +
@@ -83,7 +97,11 @@
       "\"headline\": the ad's headline, short and clean.\n" +
       "\"summary\": a telegraphic headline of under 15 words saying what the ad is really promoting. " +
       "Mention known affiliations or doubtful claims. If a website is given, say what you know about it " +
-      "from internal knowledge, without visiting that website.\n\n" + scraped;
+      "from internal knowledge, without visiting that website.\n" +
+      "\"suspected\": a list of keywords from this list that seem to match the ad: Lewd (explicit sexual " +
+      "content or profanity), Violent, Rival, Religion, Politics, AI Figures, AI Narrated, Fake Product, " +
+      "AI Video, Advice, Repeated, Unscientific, Opinion, Revision. Use only these words, exactly as " +
+      "written. Use an empty list if none seem to match.\n\n" + scraped;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
