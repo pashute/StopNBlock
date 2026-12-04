@@ -45,7 +45,7 @@
   // The only keywords the AI may return for "suspected".
   const SUSPECT_KEYWORDS = [
     "Lewd", "Violent", "Rival", "Religion", "Politics", "AI Figures", "AI Narrated",
-    "Fake Product", "AI Video", "Advice", "Repeated", "Unscientific", "Opinion", "Revision"
+    "Fake Product", "AI Video", "Advice", "Dubious", "Repeated", "Unscientific", "Opinion", "Revision"
   ];
 
   // Keeps only the words from the list, in the list's spelling. Any other word is dropped.
@@ -100,7 +100,7 @@
       "from internal knowledge, without visiting that website.\n" +
       "\"suspected\": a list of keywords from this list that seem to match the ad: Lewd (explicit sexual " +
       "content or profanity), Violent, Rival, Religion, Politics, AI Figures, AI Narrated, Fake Product, " +
-      "AI Video, Advice, Repeated, Unscientific, Opinion, Revision. Use only these words, exactly as " +
+      "AI Video, Advice, Dubious, Repeated, Unscientific, Opinion, Revision. Use only these words, exactly as " +
       "written. Use an empty list if none seem to match.\n\n" + scraped;
 
     const controller = new AbortController();
