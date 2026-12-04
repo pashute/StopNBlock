@@ -38,7 +38,8 @@
     const player = document.querySelector("#movie_player") || document;
     const domainOf = (text) => {
       const match = String(text || "").match(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?=[\/?#:\s]|$)/i);
-      return match && !/youtube\.com|google\./i.test(match[1]) ? match[1].toLowerCase() : null;
+      // A label such as "blogstay22.comVisit" joins the site to the word "Visit": strip that suffix.
+      return match && !/youtube\.com|google\./i.test(match[1]) ? match[1].toLowerCase().replace(/(\.[a-z]{2,})visit$/, "$1") : null;
     };
     const lines = (player.innerText || "").split("\n").map((line) => line.trim())
       .filter((line) => line && !/^(ad|sponsored|advertisement|visit site|skip)$/i.test(line) && !/^\d+:\d+/.test(line));

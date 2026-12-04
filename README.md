@@ -2,6 +2,13 @@
 
 StopNBlock stops a YouTube ad you find inappropriate, offensive,  disturbing, or of dubious value, and sends it to Google's My Ad Center for blocking, with one click or by typing `Ctrl+Shift+Q`.
 
+## Download and install
+
+1. Download [StopNBlock.zip](download/StopNBlock.zip) and extract it.
+2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the extracted folder (the one that contains `manifest.json`).
+4. Pin StopNBlock to the toolbar if you like. Shortcuts can be changed at `chrome://extensions/shortcuts`.
+
 ## Privacy policy
 
 - No browsing information is taken. No personal data is collected, sold or shared.
