@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StopNBlock: blocked ads (example data)</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --line: #e3e3e3; --head: #f4f5f7; --hover: #f8f9fb;
+      --accent: #b3261e; --disabled: #bdbdbd; --input: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c;
+        --hover: #25272b; --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
+    }
+    :root[data-theme="dark"] { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c;
+      --hover: #25272b; --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 22px 26px; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+    h1 { font-size: 18px; font-weight: 600; margin: 0 0 14px; }
+    .bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lock { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .lock input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+    .count { color: var(--muted); }
+    button { padding: 7px 14px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+    button:disabled { background: var(--disabled); color: #f5f5f5; cursor: not-allowed; }
+    .wrap { max-height: calc(100vh - 130px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1100px; }
+    thead th { position: sticky; top: 0; z-index: 1; background: var(--head); text-align: left; font-weight: 600;
+      padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+    thead th.nosort { cursor: default; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--hover); }
+    td.time { white-space: nowrap; color: var(--muted); }
+    td.summary { min-width: 260px; }
+    td.check, th.check { width: 36px; text-align: center; cursor: default; }
+    td.check input, th.check input { cursor: pointer; }
+    input.suspected { width: 100%; min-width: 180px; padding: 5px 8px; font: inherit; color: var(--fg); background: var(--input);
+      border: 1px solid transparent; border-radius: 6px; }
+    input.suspected:hover { border-color: var(--line); }
+    input.suspected:focus { outline: none; border-color: var(--accent); }
+    .empty { padding: 22px; color: var(--muted); text-align: center; }
+    .status { margin-top: 10px; min-height: 1.4em; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Blocked ads</h1>
+  <div class="bar">
+    <label class="lock" title="Enable deletion"><input type="checkbox" checked> Locked</label>
+    <button disabled>Delete selected</button>
+    <span class="count">33 record(s)</span>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr>
+        <th class="check nosort"><input type="checkbox"></th>
+        <th>Date and Time</th><th>Advertiser</th><th>Location</th><th>Site &#9650;</th><th>Advertisement</th><th>Summary</th><th>Suspected</th><th>Repeats</th>
+      </tr></thead>
+      <tbody>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-27 07:00</td><td>AquaCool Works</td><td>Portugal</td><td>aquacool.turbine</td><td>Water powered air conditioner, no electricity</td><td class="summary">Physically impossible claims.</td><td><input class="suspected" value="Fake Product"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-27 10:31</td><td>Brightroad Games</td><td>Latvia</td><td>brightroad.quest</td><td>Your castle is waiting, claim free gems</td><td class="summary">Game ad with free-gift offer.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-27 14:02</td><td>Cardstack Arena</td><td>Poland</td><td>cardstack.duel</td><td>Win every duel with this one trick</td><td class="summary">Game ad, skill claim.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-27 17:33</td><td>Seat Fit Studio</td><td>Spain</td><td>chairfit.pilatis</td><td>Chair pilatis: fitness from your seat</td><td class="summary">Fitness claim with no named trainer.</td><td><input class="suspected" value="Dubious"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-27 21:04</td><td>Cirrus Home Labs</td><td>Estonia</td><td>cirrus.coolbox</td><td>Air conditioner for any room, 90% off</td><td class="summary">Product claims unverified, resembles other fake listings.</td><td><input class="suspected" value="Fake Product, Dubious"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 00:35</td><td>Truehaven Mission</td><td>United States</td><td>clearword.faith.call</td><td>Free Bible in your language</td><td class="summary">Mission appeal.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 04:06</td><td>Coppercalm Co.</td><td>Belgium</td><td>coppercalm.band</td><td>Copper bracelet for pain relief</td><td class="summary">Pain claim without evidence.</td><td><input class="suspected" value="Unscientific"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 07:37</td><td>Crescent Aid Fund</td><td>Jordan</td><td>crescent.aid.build</td><td>Help build a mosque in a village</td><td class="summary">Religious building appeal.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 11:08</td><td>Crescent Aid Fund</td><td>Jordan</td><td>crescent.aid.yemen</td><td>Feed a family in Yemen this month</td><td class="summary">Charity appeal for Yemen.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 14:39</td><td>Detoxdrop Ltd.</td><td>Austria</td><td>detoxdrop.plant</td><td>Natural detox drops, no doctor needed</td><td class="summary">Health claim, no doctor involved.</td><td><input class="suspected" value="Unscientific"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 18:10</td><td>Dragonfall Studio</td><td>Sweden</td><td>dragon.fall.arena</td><td>Dragon battles, play free today</td><td class="summary">Game ad, in-app purchases likely.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-28 21:41</td><td>Minimart Heroes</td><td>Hungary</td><td>heroes.minimart</td><td>Level 30 in 3 days, no skill needed</td><td class="summary">Game ad, progress claim.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 01:12</td><td>Truehaven Mission</td><td>United States</td><td>hope.family.pray</td><td>Pray with us tonight</td><td class="summary">Mission appeal.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 04:43</td><td>Island Move Co.</td><td>Thailand</td><td>island.move.now</td><td>Relocate to Bali in 30 days</td><td class="summary">Relocation service, fixed price.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 08:14</td><td>Jointease Labs</td><td>Italy</td><td>jointease.herb.pro</td><td>Cure joint pain in 7 days</td><td class="summary">Medical claim without evidence.</td><td><input class="suspected" value="Unscientific"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 11:45</td><td>Lucky Spin Ltd.</td><td>Bulgaria</td><td>luckyspin.wheel</td><td>Spin the wheel, win a prize now</td><td class="summary">Game ad with a prize offer.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 15:16</td><td>Menorah Circle Center</td><td>Israel</td><td>menorah.circle.join</td><td>Light the Shabbat candles with us</td><td class="summary">Religious outreach.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 18:47</td><td>Truehaven Mission</td><td>United States</td><td>mission.trip.join</td><td>Join a mission trip this summer</td><td class="summary">Mission appeal.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-29 22:18</td><td>Movewise Relocation</td><td>Netherlands</td><td>movewise.relocate</td><td>Moving abroad? Get quotes from 5 movers</td><td class="summary">Quote comparison service.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 01:49</td><td>Musoy</td><td>Netherlands</td><td>musoy.studio</td><td>Make a full song from one sentence</td><td class="summary">AI music tool, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">5</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 05:20</td><td>Musoy</td><td>Netherlands</td><td>musoy.studio</td><td>Your AI band, ready in 30 seconds</td><td class="summary">AI music tool, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">5</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 08:51</td><td>Musoy</td><td>Netherlands</td><td>musoy.studio</td><td>Turn your lyrics into a song</td><td class="summary">AI music tool, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">5</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 12:22</td><td>Nestpath Agency</td><td>Canada</td><td>nestpath.city</td><td>Your new city starts here</td><td class="summary">Housing agency ad.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 15:53</td><td>Oakhaven Furniture</td><td>Turkey</td><td>oakhaven.sofa.home</td><td>Solid oak sofa, 40% off this week</td><td class="summary">Furniture sale.</td><td><input class="suspected" value="Rival"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 19:24</td><td>Pixel Harbor</td><td>Cyprus</td><td>pixelharbor.tycoon</td><td>Build your empire, free coins daily</td><td class="summary">Game ad, free currency offer.</td><td><input class="suspected" value=""></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-11-30 22:55</td><td>Rootwell Naturals</td><td>Germany</td><td>rootwell.tonic.cure</td><td>Miracle root tonic cures diabetes</td><td class="summary">Medical claim without evidence.</td><td><input class="suspected" value="Unscientific"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 02:26</td><td>Seat Calm Centre</td><td>Greece</td><td>seatcalm.taichi</td><td>Chair tai chi: balance in 10 minutes</td><td class="summary">Balance claim with no evidence.</td><td><input class="suspected" value="Dubious"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 05:57</td><td>Sparkwise Ltd.</td><td>Malta</td><td>sparkwise.flint</td><td>Failproof gasless lighter, never runs out</td><td class="summary">Lighter claims are impossible.</td><td><input class="suspected" value="Fake Product"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 09:28</td><td>Stillchair Club</td><td>Ireland</td><td>stillchair.yoga</td><td>Chair yoga, lose 5 kg in a month</td><td class="summary">Weight claim, paid membership.</td><td><input class="suspected" value="Dubious"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 12:59</td><td>Truehaven Mission</td><td>United States</td><td>truehaven.hope.now</td><td>Hope for your family</td><td class="summary">Mission appeal.</td><td><input class="suspected" value="Religion"></td><td class="repeats">1</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 16:30</td><td>Tuesdaily</td><td>Ireland</td><td>tuesdaily.plan</td><td>Plan your week in 5 minutes</td><td class="summary">Time management app, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">11</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 20:01</td><td>Tuesdaily</td><td>Ireland</td><td>tuesdaily.plan</td><td>Stop missing deadlines with one button</td><td class="summary">Time management app, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">11</td></tr>
+<tr><td class="check"><input type="checkbox"></td><td class="time">2026-12-01 23:32</td><td>Tuesdaily</td><td>Ireland</td><td>tuesdaily.plan</td><td>Time tracking that nags you kindly</td><td class="summary">Time management app, repeated ad.</td><td><input class="suspected" value="Repeated"></td><td class="repeats">11</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="status">Example data. Names, sites and texts are fictional. Real records have the same columns.</div>
+</body>
+</html>
