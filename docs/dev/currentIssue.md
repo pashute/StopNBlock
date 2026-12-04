@@ -85,6 +85,10 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
   - [v] 3.10 Update the final list. with minimum that works. 
 - [v] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`. Icons: one 128 PNG used for all three sizes (16 and 48 to come if wanted). Icon and screenshots moved into the package (`StopNBlock/icons/`, `StopNBlock/images/`).
 - [ ] 5. Store listing text: short and long description, category, language.
+  - [v] 5.1 Suspected keywords replace the comment. Keyword list with "Dubious" added. Version 1.10.5.1. (21ad68b, 0352633)
+  - [v] 5.2 Repeat counter in the list (Repeats column) and in the Excel export. (bb1e6a8)
+  - [ ] 5.3 Example list and screenshot: fictional ads, sorted by site, repeats 5 and 11 on the last two groups. Files: `docs/delivery/list-screenshot-example.html`, `docs/delivery/list-screenshot-example-1280x800.png`.
+    Works? [ ]
 - [v] 6. Graphics (files in place: `StopNBlock/images/screenshot1280.png`, `screenshot640.png`): 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
 - [ ] 7. Single-purpose statement.
 - [ ] 8. Data-usage disclosures in the dashboard (non-trader).
@@ -100,6 +104,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 - [ ] Review the contradictions flagged in `docs/delivery/info.md` (claim at line 17 vs `aiAssess.js:85`). No changes until approved.
 - [ ] Approve or edit `docs/delivery/long-description-proposal.md`.
 - [ ] Privacy policy URL for the dashboard (README privacy section).
+- [v] Example list screenshot: now task 5.3 above.
+- [ ] Bug, not fixed: some sites end in `visit` (for example `blogstay22.comvisit`). Check the overlay text join in `content.js`.
+- [v] Repeat count shown in the list and export: now task 5.2 above.
 
 ## 2.1.3 Permissions text
 
