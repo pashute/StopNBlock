@@ -10,9 +10,9 @@ Repo: [github.com/pashute/StopNBlock](https://github.com/pashute/StopNBlock). Ow
 
 ## Where we are
 
-- Issue **#10 feature/chrome store prep** is closed (last commit 5bb9490).
-- Current version: **1.10.502.3019** (manifest.json and logger.js).
-- Open issues on GitHub: #11 repeated ad not shown in list, #12 bring back files to their location, #13 send a screenshot of the ad to Gemini for a description (improvement).
+- Issue **#10 feature/chrome store prep** is the current round. Its final round is committed with version 1.10.19.0.
+- Current version: **1.10.19.0** (manifest.json and logger.js).
+- Open issues on GitHub: #12 bring back files to their location, #13 send a screenshot of the ad to Gemini for a description (improvement), #14 deliver (release ZIP, store upload, dashboard disclosures, privacy page).
 - Goal: publish on the Chrome Web Store (paid developer account, non-trader). Log level must be `Warn` for release.
 
 ## Layout
@@ -20,10 +20,10 @@ Repo: [github.com/pashute/StopNBlock](https://github.com/pashute/StopNBlock). Ow
 - `pkg/StopNBlock/`: the extension package. Load unpacked from here. Contains manifest, JS, popup, icons, lib, `keywords.yaml`, LICENSE and README.md.
 - `download/`: `StopNBlock.zip` (the package) and `delivery.zip` (the store files). Rebuild both when the package or `pkg/delivery/` changes.
 - `pkg/delivery/`: store text and review documents (`1.Details For Review.md`, `2.Data Usage Disclosure.md`, `3.Permissions.md`), the packaged README, and the screenshots.
-- `docs/dev/`: development cycle rules and task tracking. `docs/dev/currentIssue.md` is empty; task lists are kept in `docs/logs/` (git-ignored).
+- `docs/dev/`: development cycle rules. `docs/dev/currentIssue.md` is empty; task lists are kept in `docs/logs/` (git-ignored).
 - `README.md` (root): the repo front page, with the download link.
 
-Package files must not be at the repo root. Issue #12 covers an accidental move. Do not move or delete package files without the developer's approval.
+Package files must not be at the repo root. Do not move or delete package files without the developer's approval.
 
 ## Files (in `pkg/StopNBlock/`)
 
@@ -47,7 +47,6 @@ Package files must not be at the repo root. Issue #12 covers an accidental move.
 
 ## Open items
 
-- Deliver (next issue): release ZIP upload, store submission, dashboard data-usage answers, and a GitHub static privacy page linked from the README and the dashboard.
+- Issue #14: release ZIP upload, store submission, dashboard data-usage answers, and a GitHub static privacy page linked from the README and the dashboard.
 - Issue #13: sending a screenshot of the ad to Gemini adds new data to what is sent. Update the data disclosure and the README before the change ships.
-- Review notes for the store documents: `3.Permissions.md` lists the Ad Center hosts (`adsettings`, `myadcenter`) that are not in the manifest's host permissions. `1.Details For Review.md` says each ad has "an optional comment", but the app now stores suspected keywords. Its list items "2.See" and "3.See" have stray numbers.
 - After loading the unpacked extension, the shortcut may need to be set again: check `chrome://extensions/shortcuts`.
