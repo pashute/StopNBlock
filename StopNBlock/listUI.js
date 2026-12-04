@@ -9,7 +9,8 @@ const COLUMNS = [
   { key: "site", title: "Site" },
   { key: "headline", title: "Advertisement" },
   { key: "summary", title: "Summary" },
-  { key: "suspected", title: "Suspected" }
+  { key: "suspected", title: "Suspected" },
+  { key: "duplicates", title: "Repeats" }
 ];
 
 const lockEl = document.getElementById("lock");
@@ -139,7 +140,8 @@ function renderBody() {
       textCell(record.site),
       textCell(record.headline),
       textCell(record.summary, "summary"),
-      suspectedTd
+      suspectedTd,
+      textCell(String(record.duplicates ?? 1), "repeats")
     );
     bodyEl.appendChild(tr);
   }
