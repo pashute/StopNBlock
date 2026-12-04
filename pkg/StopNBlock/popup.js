@@ -66,7 +66,17 @@ exportButton.addEventListener("click", async () => {
 });
 
 versionEl.textContent = `v${APP_VERSION}`;
-// log("DEBUG", `[popup] ${APP_NAME} v${APP_VERSION} opened`);
+
+// Check: these hosts were removed from the manifest, so none of them may be granted.
+const REMOVED_ORIGINS = ["*://adsettings.google.com/*", "*://adssettings.google.com/*", "*://myadcenter.google.com/*"];
+async function checkRemovedOrigins() {
+  for (const origin of REMOVED_ORIGINS) {
+    if (await chrome.permissions.contains({ origins: [origin] })) {
+      log("WARN", `Removed permission is still granted: ${origin}`);
+    }
+  }
+}
+void checkRemovedOrigins().catch((error) => setStatus(`Error: ${error.message}`));
 
 async function showShortcut() {
   const commands = await chrome.commands.getAll();
@@ -130,7 +140,6 @@ startButton.addEventListener("click", async () => {
       setStatus("No active tab found.");
       return;
     }
-    // log("DEBUG", `[popup] start pressed on tab ${tab.id}`);
     await chrome.runtime.sendMessage({ source: "stopnblock", type: "start", tabId: tab.id });
     setStatus("Started. Check the YouTube tab's console (F12) for progress.");
   } catch (error) {

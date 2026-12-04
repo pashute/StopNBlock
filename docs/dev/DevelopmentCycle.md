@@ -6,7 +6,7 @@ Note: There are two modes of development: `dev cycle` (the default, also called 
 1.1 All responses open with a two line dev mode message. 
 1.2 format: 
  
-`# Dev mode - on branch {branch name}.`
+`#### Dev mode - on branch {branch name}.`
 `- Manual testing and version setting, commit only after consent. always commit with push`
 
 2. Gitflow:

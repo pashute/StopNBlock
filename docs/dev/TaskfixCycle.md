@@ -1,4 +1,4 @@
-# Task-Fix Cycle  Last updated in v1.9.2.100 (development branch)
+# Task-Fix Cycle  Last updated in v1.10.3.0 (undocumented)
 
 Instructions for the AI during the Task-fix cycle.
 
@@ -10,7 +10,7 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
 
 0.1 Once instructed to move to the Task-Fix Cycle, the AI will always respond with the following header (line after line) in each and every reply.
 
-`# Task-Fix HumandAI Cycle [#{version}]({github issue url}) {issuename}`
+`#### Task-Fix HumandAI Cycle [#{version}]({github issue url}) {issuename}`
 `- Task: {tasknum}.{taskname},  Step {stepnum}.{stepname}.  Follow-up #{fixnum}.{fixname}`
 
 
@@ -48,15 +48,24 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
   Example with follow-up: 
   `[#1.8.4.3 follow-up: 2](https://github.com/pashute/StopNBlock/issues/8#issuecomment-123456): 8. fix/something`
   `4. Some task :: 3. A subtask  ::  Follow-up 2. A follow-up issue.`
-```
+
 
 0.4 NEVER move on to the next step without specifically asking to move on with the next `stepnum` and `stepname`, and receiving specific human approval for that.
 
-0.5 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
+0.5 Discussion: 
+   0.5.1 `Discuss` — means get a reply and respond to it, requesting a human response, continuing back and forth until the human approves moving on to the next step.
+   0.5.2 When in discussion mode the AI will not write to files and will do no coding until the human developer approves the discussion is over,  or explicitly requests coding.
+   0.5.3 During a discussion phase the header will have an extra line: 
+
+   `- Discussion phase!! No coding. Continous request for feedback. Ends by explicit instruction`
 
 0.6 Branch: Check that you are on the correct feature branch for the issue (`git branch --show-current`) before any change. Never merge on your own, unless explicitly instructed to.
 
 0.7 Only manual testing: All testing will be done manually by the human developer, with AI instructions. There will be no automated testing.
+
+0.8 Please use [v] to mark done. Rather than [x]. Write [skipped] or [failed] in those cases.
+
+0.9 At the end of each task add: Works? [ ].
 
 
 ## Steps (instructions for the AI)
@@ -85,7 +94,9 @@ Note HumandAI is not a spelling mistake. It means the hand in hand development t
       - Use powershell:  `gh issue list --state open --json number,title,url --jq 'min_by(.number)'` 
 
    1.2.2 Confirm the branch and version:
-      1.2.2.1 Under the updated Task-Fix Cycle header, ask the human to confirm the current branch and the future version change: 
+      1.2.2.1 Under the updated Task-Fix Cycle header: 
+      - show the upcoming tasks, starting with this one. 
+      - ask the human to confirm the current branch and the future version change: 
       1.2.2.2 Format: `{release-num}.{issue-num}.{task-num}.{subtask-num}`.
       1.2.2.3 A follow-up round on a task keeps the same version.
          Note: A follow-up round works with a comment in the Github issue, and with

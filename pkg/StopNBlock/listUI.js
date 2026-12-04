@@ -1,4 +1,4 @@
-// The blocked-ads list in its own tab (ListUI.html). Sortable columns, a comment per record,
+// The blocked-ads list in its own tab (ListUI.html). Sortable columns, an editable suspected field per record,
 // and deletion of selected records. Deletion is off while the lock is on.
 // Records come from simpDataStore; the first view sorts by date, so the last entries are at the bottom.
 
@@ -9,7 +9,8 @@ const COLUMNS = [
   { key: "site", title: "Site" },
   { key: "headline", title: "Advertisement" },
   { key: "summary", title: "Summary" },
-  { key: "comment", title: "Comment" }
+  { key: "suspected", title: "Suspected" },
+  { key: "duplicates", title: "Repeats" }
 ];
 
 const lockEl = document.getElementById("lock");
@@ -114,22 +115,22 @@ function renderBody() {
     });
     checkTd.appendChild(box);
 
-    const commentTd = document.createElement("td");
-    const comment = document.createElement("input");
-    comment.type = "text";
-    comment.className = "comment";
-    comment.placeholder = "Add a comment";
-    comment.value = record.comment ?? "";
-    comment.addEventListener("change", async () => {
+    const suspectedTd = document.createElement("td");
+    const suspected = document.createElement("input");
+    suspected.type = "text";
+    suspected.className = "suspected";
+    suspected.placeholder = "No keywords";
+    suspected.value = record.suspected ?? "";
+    suspected.addEventListener("change", async () => {
       try {
-        await simpDataStore.updateComment(record.id, comment.value.trim());
-        record.comment = comment.value.trim();
-        setStatus("Comment saved.");
+        await simpDataStore.updateSuspected(record.id, suspected.value.trim());
+        record.suspected = suspected.value.trim();
+        setStatus("Suspected saved.");
       } catch (error) {
-        setStatus(`Could not save the comment: ${error.message}`);
+        setStatus(`Could not save the suspected keywords: ${error.message}`);
       }
     });
-    commentTd.appendChild(comment);
+    suspectedTd.appendChild(suspected);
 
     tr.append(
       checkTd,
@@ -139,7 +140,8 @@ function renderBody() {
       textCell(record.site),
       textCell(record.headline),
       textCell(record.summary, "summary"),
-      commentTd
+      suspectedTd,
+      textCell(String(record.duplicates ?? 1), "repeats")
     );
     bodyEl.appendChild(tr);
   }

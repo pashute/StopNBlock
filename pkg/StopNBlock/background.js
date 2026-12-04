@@ -12,7 +12,6 @@ async function setBadge(tabId, text) {
 
 async function trigger(tab, source) {
   if (!tab?.id || !tab.url) return;
-  // log("DEBUG", `[trigger] ${APP_NAME} v${APP_VERSION} triggered by ${source} on tab ${tab.id}`);
 
   const hostname = new URL(tab.url).hostname.toLowerCase();
   if (hostname !== "youtube.com" && !hostname.endsWith(".youtube.com")) {
@@ -97,6 +96,7 @@ async function recordBlock(details, tabId) {
     overlayText: overlay.overlayText
   });
   if (recordId && result.summary) await simpDataStore.updateSummary(recordId, result.summary);
+  if (recordId && result.suspected?.length) await simpDataStore.updateSuspected(recordId, result.suspected.join(", "));
   return result;
 }
 

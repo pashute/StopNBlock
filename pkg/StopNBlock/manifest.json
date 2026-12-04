@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
   "name": "StopNBlock",
-  "version": "1.9.2.100",
-  "description": "Stop and request block of YouTube ad.",
-  "permissions": ["activeTab", "scripting"],
-  "optional_permissions": ["storage"],
+  "version": "1.10.19.0",
+  "description": "Stop and request block of YouTube ads. Keeps a list of each blocked ad with its advertiser and site.",
+  "icons": {
+    "16": "icons/icon_stopnblock_16.png",
+    "48": "icons/icon_stopnblock_48.png",
+    "128": "icons/icon_stopnblock.png"
+  },
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
   "host_permissions": [
     "*://*.youtube.com/*",
-    "*://adsettings.google.com/*",
-    "*://adssettings.google.com/*",
-    "*://myadcenter.google.com/*",
     "https://generativelanguage.googleapis.com/*"
   ],
   "action": {

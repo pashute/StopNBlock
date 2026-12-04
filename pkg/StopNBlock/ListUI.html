@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StopNBlock: blocked ads</title>
   <style>
-    :root { --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --line: #e3e3e3; --head: #f4f5f7; --hover: #f8f9fb;
-      --accent: #b3261e; --disabled: #bdbdbd; --input: #ffffff; }
+    :root { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c; --hover: #25272b;
+      --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) { --bg: #1d1e20; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --head: #26282c;
         --hover: #25272b; --accent: #f28b82; --disabled: #4a4d52; --input: #2b2d31; }
@@ -34,10 +34,10 @@
     td.summary { min-width: 260px; }
     td.check, th.check { width: 36px; text-align: center; cursor: default; }
     td.check input, th.check input { cursor: pointer; }
-    input.comment { width: 100%; min-width: 180px; padding: 5px 8px; font: inherit; color: var(--fg); background: var(--input);
+    input.suspected { width: 100%; min-width: 180px; padding: 5px 8px; font: inherit; color: var(--fg); background: var(--input);
       border: 1px solid transparent; border-radius: 6px; }
-    input.comment:hover { border-color: var(--line); }
-    input.comment:focus { outline: none; border-color: var(--accent); }
+    input.suspected:hover { border-color: var(--line); }
+    input.suspected:focus { outline: none; border-color: var(--accent); }
     .empty { padding: 22px; color: var(--muted); text-align: center; }
     .status { margin-top: 10px; min-height: 1.4em; color: var(--muted); font-size: 12px; }
   </style>

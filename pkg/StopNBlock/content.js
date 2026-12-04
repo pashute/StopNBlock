@@ -7,7 +7,6 @@
 
   const triggerSource = globalThis.__stopNBlockSource || "unknown";
   const frameKind = window === window.top ? "top frame" : "sub-frame";
-  // log("DEBUG", `[step0] ${APP_NAME} v${APP_VERSION} started (trigger: ${triggerSource}, ${frameKind}) at ${location.href}`);
 
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const visible = (element) => element && element.getClientRects().length > 0 &&
@@ -31,32 +30,7 @@
     return found;
   }
 
-  function dumpButtons(step) {
-    const buttons = allElements().filter((element) =>
-      element.matches('button, [role="button"], input[type="button"], a')
-    );
-    const shown = buttons.filter(visible).slice(0, 40).map((button) =>
-      (button.textContent || button.value || button.getAttribute("aria-label") || "").trim().slice(0, 40) ||
-      `(no text) ${button.outerHTML.slice(0, 120)}`
-    );
-    // log("DEBUG", `[${step}] DEBUG: ${buttons.length} button-like elements, ${shown.length} visible:`, shown);
-  }
 
-  function dumpMatches(step, pattern) {
-    const matches = allElements().filter((element) =>
-      pattern.test(element.getAttribute("aria-label") || "") ||
-      (element.childElementCount === 0 && pattern.test(element.textContent || ""))
-    );
-    // log("DEBUG", `[${step}] DEBUG: ${matches.length} element(s) matching ${pattern}`);
-    matches.slice(0, 15).forEach((element) => {
-      log("DEBUG", `[${step}] DEBUG match`, {
-        visible: visible(element),
-        ...describe(element),
-        ariaLabel: element.getAttribute("aria-label"),
-        clickableAncestor: element.closest('button, [role="button"], a')?.outerHTML.slice(0, 300) ?? null
-      });
-    });
-  }
 
   // Ad headline and website, read from the YouTube player's ad overlay.
   // The website comes from the "Visit site" control: a domain in its link, its label or its title.
@@ -64,7 +38,8 @@
     const player = document.querySelector("#movie_player") || document;
     const domainOf = (text) => {
       const match = String(text || "").match(/(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?=[\/?#:\s]|$)/i);
-      return match && !/youtube\.com|google\./i.test(match[1]) ? match[1].toLowerCase() : null;
+      // A label such as "blogstay22.comVisit" joins the site to the word "Visit": strip that suffix.
+      return match && !/youtube\.com|google\./i.test(match[1]) ? match[1].toLowerCase().replace(/(\.[a-z]{2,})visit$/, "$1") : null;
     };
     const lines = (player.innerText || "").split("\n").map((line) => line.trim())
       .filter((line) => line && !/^(ad|sponsored|advertisement|visit site|skip)$/i.test(line) && !/^\d+:\d+/.test(line));
@@ -107,12 +82,6 @@
     return labelElement?.nextElementSibling?.textContent.trim() || null;
   }
 
-  function dumpIframes(step) {
-    const frames = [...document.querySelectorAll("iframe")].map((frame) => ({
-      src: frame.src, visible: visible(frame)
-    }));
-    // log("DEBUG", `[${step}] DEBUG: iframes on page:`, frames);
-  }
 
   async function waitForElement(find, description, timeout = 15000) {
     const deadline = Date.now() + timeout;
@@ -147,14 +116,12 @@
     let step = "step1";
     const onMessage = (message) => {
       if (message?.source === "stopnblock" && message.type === "ad-center-result") {
-        // log("DEBUG", `[step2] result received from Ad Center frame`, message.error ? `ERROR: ${message.error}` : "OK");
         result = message;
       }
     };
     chrome.runtime.onMessage.addListener(onMessage);
 
     try {
-      // log("DEBUG", "[step1] looking for a visible video");
       const video = await waitForElement(
         () => {
           const videos = [...document.querySelectorAll("video")].filter(visible);
@@ -164,41 +131,42 @@
         },
         "a visible video"
       );
-      // log("DEBUG", "[step1] video found, pausing", { paused: video.paused, currentTime: video.currentTime });
       video.pause();
 
       step = "step2";
-      // log("DEBUG", "[step2] looking for the ad information button");
       const info = await waitForElement(
         () => [...document.querySelectorAll(
           '.ytp-ad-button-icon, [aria-label*="My Ad Center" i], [aria-label*="Why this ad" i]'
         )].find(visible),
         "the ad information button"
       );
-      const { visitHtml, ...adInfo } = adOverlay();
-      log("DEBUG", `[step2] ad overlay: ${JSON.stringify(adInfo)}`);
-      log("DEBUG", `[step2] visit element: ${visitHtml ?? "not found"}`);
+      // Read the overlay; if the site is not there yet, retry every 200 ms for up to 2 s.
+      // The site counts as found when adOverlay() returns one (from the "Visit" control or a website line).
+      const readStart = Date.now();
+      let overlay = adOverlay();
+      while (!overlay.site && Date.now() - readStart < 2000) {
+        await delay(200);
+        overlay = adOverlay();
+      }
+      const { visitHtml, ...adInfo } = overlay;
+      log("DEBUG", `[step2] ad overlay (${Date.now() - readStart} ms, site ${adInfo.site ? "found" : "missing"}): ${JSON.stringify(adInfo)}`);
+      if (!adInfo.site) log("WARN", `[step2] site info missing. Visit element: ${visitHtml ? "found" : "not found"}.`);
       chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-info", info: adInfo }).catch(() => null);
-      // log("DEBUG", "[step2] clicking ad information button", describe(info));
       (info.closest('button, [role="button"]') || info).click();
 
       await waitForElement(() => adCenterFrame() || result, "My Ad Center");
-      // log("DEBUG", "[step2] Ad Center frame seen", { src: adCenterFrame()?.src ?? null });
 
       step = "step3";
-      // log("DEBUG", "[step3] waiting for Ad Center to report back (steps 3-7 run inside its frame)");
       await waitForElement(() => result, "the Ad Center confirmation", 50000);
       if (result.error) throw new Error(result.error);
 
       step = "step7";
       await waitForElement(() => !adCenterFrame(), "the Ad Center to close", 10000);
-      // log("DEBUG", "[step7] Ad Center frame closed");
 
       await delay(2000);
       step = "step8";
       // The player carries the "ad-showing" class only while an ad is playing.
       const adStillPlaying = document.querySelector("#movie_player.ad-showing") !== null;
-      // log("DEBUG", "[step8] ad info button still visible after 2s?", adStillPlaying);
       if (adStillPlaying) {
         // Leave the video paused; the catch block reports the failure.
         throw new Error("The ad is still playing, so the video was not resumed.");
@@ -206,14 +174,10 @@
 
       step = "step7";
       const continueButton = findByText(["Continue", "Return to video"]);
-      // log("DEBUG", "[step7] top-level Continue/Return to video button present?", !!continueButton);
       if (continueButton) continueButton.click();
       await video.play();
-      // log("DEBUG", "[step7] video resumed, flow finished");
       await chrome.runtime.sendMessage({ source: "stopnblock", type: "finished" });
     } catch (error) {
-      // dumpIframes(step);
-      // dumpButtons(step);
       logError(`[${step}] the ad flow failed`, error);
       await chrome.runtime.sendMessage({
         source: "stopnblock", type: "finished", error: error.message
@@ -225,9 +189,7 @@
 
   async function onAdCenter() {
     let step = "step3";
-    // log("DEBUG", `[step3] Ad Center frame script running at ${location.href}`);
     try {
-      // log("DEBUG", "[step3] looking for the Block button");
       const block = await waitForElement(() => findByText(["Block ad", "Block"]), "Block ad");
 
       const state = await chrome.runtime.sendMessage({ source: "stopnblock", type: "state" })
@@ -260,14 +222,12 @@
         location = rowValue("Location");
         log("IMPORTANT", `Advertiser: ${advertiser}. Location: ${location ?? "unknown"}.`);
       } else if (watching) {
-        // log("DEBUG", "Summary: (problem retrieving)");
       }
 
       log("IMPORTANT", `v${APP_VERSION}  Block called.`);
       log("IMPORTANT", state
         ? `AI Key: ${state.aiKey ? "Yes" : "No"}, Stored List: ${state.storedList ? "Yes" : "No"}, Storage permission: ${state.permission}`
         : "Settings: unknown");
-      // log("DEBUG", "[step3] Block button found, clicking", describe(block));
       block.click();
       if (advertiser) {
         // Runs in the background, in parallel with the rest of the flow.
@@ -279,36 +239,26 @@
             log("IMPORTANT", `Summary: ${answer.summary}`);
           } else if (answer?.error) {
             log("WARN", "Step: Advertiser ai summary. Msg: AI summary missing. AI timed out (limit 15 s).", answer.error);
-            // log("DEBUG", "Summary: (problem retrieving)");
           }
         });
       }
 
       step = "step4";
-      // log("DEBUG", "[step4] waiting for the 'Stop seeing this ad?' Continue button");
       const continueButton = await waitForElement(() => findByText(["Continue"]), "Continue");
-      // log("DEBUG", "[step4] Continue found", describe(continueButton));
 
       step = "step5";
       continueButton.click();
-      // log("DEBUG", "[step5] Continue clicked");
       await delay(2000);
 
       step = "step6";
-      // log("DEBUG", "[step6] after 2s, Continue still present?", !!findByText(["Continue"]));
 
       step = "step7";
       const close = await waitForElement(() => [...document.querySelectorAll(
         'button[aria-label*="Close" i], [role="button"][aria-label*="Close" i]'
       )].find(visible), "the Ad Center close (X) button");
-      // log("DEBUG", "[step7] close (X) button found", describe(close));
       await chrome.runtime.sendMessage({ source: "stopnblock", type: "ad-center-result" });
-      // log("DEBUG", "[step7] result sent to YouTube page, clicking X");
       close.click();
-      // log("DEBUG", "[step7] done");
     } catch (error) {
-      if (step === "step3") dumpMatches(step, /block/i);
-      // dumpButtons(step);
       logError(`[${step}] the Ad Center steps failed`, error);
       await chrome.runtime.sendMessage({
         source: "stopnblock", type: "ad-center-result", error: error.message

@@ -17,7 +17,8 @@
       { header: "Location", key: "location", width: 22 },
       { header: "Site", key: "site", width: 26 },
       { header: "Advertisement", key: "headline", width: 34 },
-      { header: "Summary", key: "summary", width: 70 }
+      { header: "Summary", key: "summary", width: 70 },
+      { header: "Repeats", key: "repeats", width: 10 }
     ];
     for (const record of records) {
       sheet.addRow({
@@ -26,7 +27,8 @@
         location: record.location,
         site: record.site,
         headline: record.headline,
-        summary: record.summary
+        summary: record.summary,
+        repeats: record.duplicates ?? 1
       });
     }
     sheet.getColumn("date").numFmt = "yyyy-mm-dd hh:mm";
