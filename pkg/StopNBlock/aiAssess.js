@@ -42,21 +42,46 @@
     });
   }
 
-  // The only keywords the AI may return for "suspected".
-  const SUSPECT_KEYWORDS = [
-    "Lewd", "Violent", "Rival", "Religion", "Politics", "AI Figures", "AI Narrated",
-    "Fake Product", "AI Video", "Advice", "Dubious", "Repeated", "Unscientific", "Opinion", "Revision"
-  ];
+  // The keywords and their meanings come from keywords.yaml in the package. Read once.
+  let keywordList = null;
+  async function loadKeywords() {
+    if (!keywordList) {
+      try {
+        const text = await (await fetch(chrome.runtime.getURL("keywords.yaml"))).text();
+        keywordList = parseKeywordsYaml(text);
+      } catch (error) {
+        keywordList = [];
+        globalThis.logger.log("WARN", "Keywords: keywords.yaml could not be read.", error.message);
+      }
+      if (keywordList.length === 0) {
+        globalThis.logger.log("WARN", "Keywords: no keywords found in keywords.yaml. The AI gets no keyword list.");
+      }
+    }
+    return keywordList;
+  }
+
+  // Reads the simple format used in keywords.yaml: "- keyword: X" then "  meaning: Y" (meaning may be empty).
+  function parseKeywordsYaml(text) {
+    const items = [];
+    for (const line of text.split(/\r?\n/)) {
+      const key = line.match(/^- keyword:\s*(.+?)\s*$/);
+      const meaning = line.match(/^\s+meaning:\s*(.*?)\s*$/);
+      if (key) items.push({ keyword: key[1], meaning: "" });
+      else if (meaning && items.length) items[items.length - 1].meaning = meaning[1];
+    }
+    return items;
+  }
 
   // Keeps only the words from the list, in the list's spelling. Any other word is dropped.
-  function parseSuspected(value) {
+  function parseSuspected(value, keywords) {
     if (!Array.isArray(value)) return [];
-    const found = value.map((word) => SUSPECT_KEYWORDS.find((k) => k.toLowerCase() === String(word).trim().toLowerCase()));
+    const found = value.map((word) =>
+      keywords.find((k) => k.keyword.toLowerCase() === String(word).trim().toLowerCase())?.keyword);
     return [...new Set(found.filter(Boolean))];
   }
 
   // The reply is JSON with six keys. If it is not JSON, the whole text is used as the summary.
-  function parseReply(text) {
+  function parseReply(text, keywords) {
     try {
       const data = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
       const clean = (value) => (typeof value === "string" && value.trim() ? value.trim() : null);
@@ -66,7 +91,7 @@
         site: clean(data.site),
         headline: clean(data.headline),
         summary: clean(data.summary),
-        suspected: parseSuspected(data.suspected)
+        suspected: parseSuspected(data.suspected, keywords)
       };
     } catch {
       return { advertiser: null, location: null, site: null, headline: null, summary: text.trim() || null, suspected: [] };
@@ -87,6 +112,10 @@
       youtubeOverlay: { headline: details.headline, site: details.site, text: details.overlayText }
     }, null, 2);
 
+    const keywords = await loadKeywords();
+    const keywordLines = keywords
+      .map((k) => (k.meaning ? `${k.keyword} (${k.meaning})` : k.keyword))
+      .join(", ");
     const prompt =
       "The text below is JSON, scraped from the Ad Center popup and the YouTube ad overlay.\n" +
       "Reply with JSON only, with six keys: advertiser, location, site, headline, summary, suspected.\n" +
@@ -98,10 +127,31 @@
       "\"summary\": a telegraphic headline of under 15 words saying what the ad is really promoting. " +
       "Mention known affiliations or doubtful claims. If a website is given, say what you know about it " +
       "from internal knowledge, without visiting that website.\n" +
-      "\"suspected\": a list of keywords from this list that seem to match the ad: Lewd (explicit sexual " +
-      "content or profanity), Violent, Rival, Religion, Politics, AI Figures, AI Narrated, Fake Product, " +
-      "AI Video, Advice, Dubious, Repeated, Unscientific, Opinion, Revision. Use only these words, exactly as " +
-      "written. Use an empty list if none seem to match.\n\n" + scraped;
+      "The user installed this tool to avoid ads they find \n" +
+      "inappropriate, offensive, disturbing, or of dubious value. " +
+      "You are evaluating an ad the user decided to block \n" +
+      "(requesting Google to stop delivering it). \n" +
+      "Each keyword is a possibly perceived negative attribute of the ad, \n" +
+      "which may have been part of the user's decision to block it. \n" +
+      "Search your knowledge base or the internet for as mush as possible \n" +
+      "about this advertisement and about this company's advertisements. \n" + 
+      "Take your time since the ad is stopped with the video (but don't time out) \n" +
+      "Each keyword comes with an explanation to clarify when it should be chosen. \n" +
+      "The resulting \"suspected\" keyword array should contain any possible reasons \n" +
+      "for the user's decision to block the ad. \n" +
+      "But it should only contain keywords from the list. \n" +
+      "Do not include the keyword explanations. \n" +
+      "If none of the keywords fit this advertisement, return 'no keyword fit'.\n" +
+      "The chosen keywords say nothing about the advertiser, \n" +
+      "the ad itself or its content category. \n" +
+      "A loud argument may be perceived by users as violence \n" +
+      "while no restriction would be made to any audience of such content. \n" +
+      "The same goes for the choice of clothing, \n" +
+      "or the linguistic register of the narrative.\n\n" +
+      "These are the Keywords with their explanations: \n" + 
+      keywordLines + ".\n" +
+      "These are the scraped details: \n\n" +
+      scraped;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
@@ -117,7 +167,11 @@
       if (!response.ok) return { summary: null, error: `Gemini answered HTTP ${response.status}` };
       const data = await response.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-      return parseReply(text);
+      if (!text) {
+        const reason = data.candidates?.[0]?.finishReason ?? data.promptFeedback?.blockReason ?? "no reason given";
+        globalThis.logger.log("WARN", "AI summary missing. Gemini sent no text.", `Reason: ${reason}`);
+      }
+      return parseReply(text, keywords);
     } catch (error) {
       return { summary: null, error: error.name === "AbortError" ? "no answer within 15 seconds" : error.message };
     } finally {

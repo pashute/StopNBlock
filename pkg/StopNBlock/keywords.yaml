@@ -1,0 +1,64 @@
+# Suspected keywords for the AI summary. The AI may return only these words, spelled exactly as here.
+# Each entry: keyword, and meaning (what the keyword covers). An empty meaning means the AI decides.
+- keyword: Lewd
+  meaning: exposed body parts, tight clothing or sexual hints (mainly in games and ai generated ads)
+
+- keyword: Violent
+  meaning: shooting, fighting, yelling, aggressive behavior, vandalism, war scenes (common in gaming and history ads)
+
+- keyword: Profanity
+  meaning: offensive language, swearing or vulgar expressions, mostly acceptable today, but may be a reason for blocking.
+
+- keyword: Rival
+  meaning: ads on one side of a controversy or from competitors
+
+- keyword: Religion
+  meaning: religious appeals, missions or charities for a faith or cult-like groups
+
+- keyword: Manipulative
+  meaning: extreme emotion, use of guilt or pity, children, wounded or impoverished people
+
+- keyword: Politics
+  meaning: political parties, candidates or political causes
+
+- keyword: Dubious Product
+  meaning: product may seem dubious or untrustworthy 
+
+- keyword: Dubious claims
+  meaning: a service or claim that may look doubtful, with controversial or lacking evidence
+
+- keyword: AI Figures
+  meaning: AI-generated people or likenesses of real people
+
+- keyword: AI Narrated
+  meaning: a voice-over made by AI
+
+- keyword: AI Video
+  meaning: video made by AI
+
+- keyword: Advice
+  meaning: ads giving unsolicited advice, coaching or tips offered to sell something
+
+- keyword: Repeated
+  meaning: the same advertiser frequently shows ads to this user, search for massive ad campaign
+
+- keyword: Unscientific
+  meaning: fringe or unorthodox health or science claims
+
+- keyword: Opinion
+  meaning: opinion presented as fact
+
+- keyword: Revisionist
+  meaning: historical revisionism or reinterpretation of events
+
+- keyword: Trash
+  meaning: Low-quality clickbait low-class content
+
+- keyword: Misogyny
+  meaning: chauvinism or hatred towards perceived others
+
+- keyword: Antiestablishment
+  meaning: degrading or disrespecting authorities
+
+- keyword: Dogmatic
+  meaning: degrading or disrespecting anti-authority views or figures.

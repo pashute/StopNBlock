@@ -10,7 +10,7 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
 ## Tasks
 
-- [ ] 0. repeats (for future use)
+- [v] 0. repeats (for future use). Done in 5.2. The step to create issue 11 is dropped.
     a. check if feature exists with other name.  
     b. check which issue it was defined. 
     c. if not, for future use,  create new issue 11 repeats 
@@ -29,8 +29,8 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
     - [v] 2.1.4 Open the file for the developer to see.
 
 
-- [ ] 3. Testing stage: cycles.
-  - [ ] test prep: 
+- [v] 3. Testing stage: cycles.
+  - [v] test prep: 
     Notes: we are not testing `generativelanguage.googleapis.com`, nore `storage`. 
     - we are mainly testing 4 and maybe 6:  youtube, myadcenter, (adssettings or adsettings with pref to ads (double s)). [activeTab, scripting]
     Gemini answer: 
@@ -39,21 +39,21 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 
       Google introduced adssettings.google.com as the original "Ads Settings" portal (around 2012,  replacing the older Google Ads Preferences Manager), and later registered adsettings.google.com (with one s) as a convenience/typo-catching redirect alias before replacing both with myadcenter.google.com in 2022.
     ```
-    a. [ ] comment off with double slash all old debug severity messages if any. 
-    b. [ ] set Log level to DEBUG 
-    c. [ ] if possible set up an api call that checks that permission was removed, and not cached from previous calls on chrome. 
-    d. [ ] and for each cycle set up a success or fail message at the end and a first expected fail message. version will tell us cycle number. 
+    a. [v] comment off with double slash all old debug severity messages if any. 
+    b. [v] set Log level to DEBUG (used to find the visit-site bug; set back to Warn in 3.9) 
+    c. [skipped] Not built; 3.1 checked the removal by hand. If possible set up an api call that checks that permission was removed, and not cached from previous calls on chrome. 
+    d. [skipped] Not built; the version number shows the cycle. And for each cycle set up a success or fail message at the end and a first expected fail message. version will tell us cycle number. 
     d. Test instructions given to developer [v]: Reload app. see version. Block ad. Show list. Find ad. in storage, and  show log. 
     e. No cycles tested yet. Cleared them all. 
   
-  - [ ] 3.1 no ad permissions. Check that permissions are removed at all. 
+  - [v] 3.1 no ad permissions. (Failed as expected: the shortcut did nothing.) Check that permissions are removed at all. 
        - Remove ALL permissions except ai and storage. 
        - should fail. if not perhaps its cached.  Remove sagoae
       - Remove `adsettings.google.com`, `adssettings.google.com`,
       - Remove `myadcenter.google.com`,  `activeTab`, `scripting`
       - Test result (version 1.10.3.1): shortcut key did nothing. Stop and block button did nothing. No WARN or DEBUG messages in the log. Nothing shown in the app. No red error badge on the Chrome toolbar icon. Not checked further.
   
-  - [ ] 3.2 only `youtube` no script and tab. 
+  - [v] 3.2 only `youtube` no script and tab. (Failed as expected: no scripting permission.) 
       - Add `youtube.com` in manifest
       - Test result (version 1.10.3.2): Stop does nothing. Badge ERR. Service worker log: chrome.scripting undefined, because scripting was not in the manifest. Expected for this cycle.
 
@@ -84,16 +84,18 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
     - b. [v] Log level set back to Warn.
   - [v] 3.10 Update the final list. with minimum that works. 
 - [v] 4. Manifest: add `icons` (16, 48, 128) and a fuller but short `description`. Icons: one 128 PNG used for all three sizes (16 and 48 to come if wanted). Icon and screenshots moved into the package (`StopNBlock/icons/`, `StopNBlock/images/`).
-- [ ] 5. Store listing text: short and long description, category, language.
+- [v] 5. Store listing text: short and long description, category, language.
   - [v] 5.1 Suspected keywords replace the comment. Keyword list with "Dubious" added. Version 1.10.5.1. (21ad68b, 0352633)
   - [v] 5.2 Repeat counter in the list (Repeats column) and in the Excel export. (bb1e6a8)
-  - [ ] 5.3 Example list and screenshot: fictional ads, sorted by site, repeats 5 and 11 on the last two groups. Files: `docs/delivery/list-screenshot-example.html`, `docs/delivery/list-screenshot-example-1280x800.png`.
-    Works? [ ]
+  - [v] 5.3 Example list and screenshot: fictional ads, sorted by site, repeats 5 and 11 on the last two groups. Files: `docs/delivery/list-screenshot-example.html`, `docs/delivery/list-screenshot-example-1280x800.png`.
+    Works? [v]
+  - [v] 5.4 Keywords file and reasons. Move the suspected keywords and their meanings to `StopNBlock/keywords.yaml`, read by `aiAssess.js`. The prompt asks for the probable reasons a user pressed Block, based on what is known about the advertiser and how people respond to its ads. Reason output: not decided yet.
+    Works? [v]
 - [v] 6. Graphics (files in place: `StopNBlock/images/screenshot1280.png`, `screenshot640.png`): 128x128 icon file, and store-size screenshots (1280x800 or 640x400). The popup screenshot may need a larger capture.
-- [ ] 7. Single-purpose statement.
-- [ ] 8. Data-usage disclosures in the dashboard (non-trader).
-- [ ] 9. Release ZIP from the `StopNBlock/` folder only; confirm `LOG_LEVEL` is `Warn`.
-- [ ] 10. Upload, submit for review, then put the store URL in the README.
+- [v] 7. Single-purpose statement. Text is in `pkg/delivery/2.Data Usage Disclosure.md`.
+- ~~8. Data-usage disclosures in the dashboard (non-trader).~~ Moved to the deliver issue.
+- ~~9. Release ZIP from the `StopNBlock/` folder only; confirm `LOG_LEVEL` is `Warn`.~~ Moved to the deliver issue. `LOG_LEVEL` is `Warn` (checked).
+- ~~10. Upload, submit for review, then put the store URL in the README.~~ Moved to the deliver issue.
 - [v] Unrelated cosmetics fix: git line-ending warnings removed (core.autocrlf set to false for this repo only; no file content changed).
 
 ## Extra tasks
@@ -101,9 +103,9 @@ Prepare StopNBlock for publishing on the Chrome Web Store. Developer account: pa
 - [v] Icons: 16 and 48 px made from the 128 px icon. Manifest uses them.
 - [v] Icon and screenshots moved into the package (`StopNBlock/icons/`, `StopNBlock/images/`).
 - [v] `docs/delivery/info.md`: store listing, single purpose, data disclosure (text as written by the developer).
-- [ ] Review the contradictions flagged in `docs/delivery/info.md` (claim at line 17 vs `aiAssess.js:85`). No changes until approved.
-- [ ] Approve or edit `docs/delivery/long-description-proposal.md`.
-- [ ] Privacy policy URL for the dashboard (README privacy section).
+- [v] Review the contradictions flagged (superseded by the rewritten `pkg/delivery/2.Data Usage Disclosure.md`) in `docs/delivery/info.md` (claim at line 17 vs `aiAssess.js:85`). No changes until approved.
+- [v] Approve or edit the long description: now `pkg/delivery/1.Details For Review.md`, final.
+- ~~Privacy policy URL for the dashboard (README privacy section).~~ Moved to the deliver issue.
 - [v] Example list screenshot: now task 5.3 above.
 - [ ] Bug, not fixed: some sites end in `visit` (for example `blogstay22.comvisit`). Check the overlay text join in `content.js`.
 - [v] Repeat count shown in the list and export: now task 5.2 above.

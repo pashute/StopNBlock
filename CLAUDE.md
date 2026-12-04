@@ -29,13 +29,11 @@ Package files must not be at the repo root. Issue #12 fixed an accidental move. 
 - `simpDataStore.js`: local record storage.
 - `exportFolder.js`, `exportWorkbook.js`: Excel export.
 - `logger.js`: APP_VERSION and log levels.
-- `docs/permissions.md`, `docs/delivery/` (store text drafts, not approved), `docs/dev/` (issue tracking and cycle rules), `docs/logs/` (git-ignored).
+- `pkg/delivery/3.Permissions.md`, `pkg/delivery/` (store text drafts, not approved), `docs/dev/` (issue tracking and cycle rules), `docs/logs/` (git-ignored).
 
 ## Suspected keywords
 
-The AI returns `suspected` from this fixed list only, empty when nothing matches. Stored as comma-separated text, editable in the list's Suspected column.
-
-Lewd (explicit sexual content or profanity), Violent, Rival, Religion, Politics, AI Figures, AI Narrated, Fake Product, AI Video, Advice, Repeated, Unscientific, Opinion, Revision.
+Taken care of in aiassess.md and keywords.yaml
 
 ## Conventions
 
@@ -50,8 +48,6 @@ Lewd (explicit sexual content or profanity), Violent, Rival, Religion, Politics,
 
 ## Open items
 
-- `docs/delivery/info.md` line 17 says Gemini is asked about "suspected spamming, abuse or other unwished conduct". The code asks for the keywords above. Decide which wording is final.
-- Manifest does not list `adsettings.google.com` or `myadcenter.google.com`, but `docs/permissions.md` does. Check before submission.
 - Site names can end in `visit` (for example `blogstay22.comvisit`). Check the overlay text join in `content.js`.
 - Repeat count is stored but not shown in the list.
 - Test: after the layout restore, the shortcut may need to be set again. Load the unpacked extension from `StopNBlock/`, then check `chrome://extensions/shortcuts`.

@@ -1,25 +1,46 @@
 # StopNBlock
 
-StopNBlock stops a YouTube ad you don't want to watch and sends it to Google's My Ad Center for blocking, with one click or `Ctrl+Shift+Q`.
+StopNBlock stops a YouTube ad you find inappropriate, offensive,  disturbing, or of dubious value, and sends it to Google's My Ad Center for blocking, with one click or by typing `Ctrl+Shift+Q`.
 
 ## Privacy policy
 
 - No browsing information is taken. No personal data is collected, sold or shared.
-- Everything stays on your computer, except advertisement info for an AI summary.
-- No information is stored online.
-- The app is [open source on GitHub](https://github.com/pashute/StopNBlock), donated to the public domain ([Unlicense](docs/UnLicense.md)).
+- Everything is stored locally.
+- The app stores no information online.
+- The user may opt to receive an AI generated ad summary with possible negative aspects of the ad. See further down here about Google privacy policy.
+  
+- The app is [open source on GitHub](https://github.com/pashute/StopNBlock), donated to the public domain ([Unlicense](docs/dev/UnLicense.md)).
 - It is totally free and unlimited to use, copy, modify, or distribute.
 
-## Notes
+### Using the AI and Google Privacy
 
-- Google strips personal identification info and the prompt text contains only advertisement info. See [Gemini privacy statement](https://ai.google.dev/gemini-api/docs/logs-policy).
-- You may opt to skip the AI altogether.
-- ExcelJS package is open source with an MIT license. It too is free to use, copy, modify, or distribute.
+- Choosing to use the AI is optional.
+  - It gives you an automated advertiser and ad summary with an editable list of possible reasons for blocking the ads.
+  - This is a non-objective assessment taken after the fact that you chose to block it, and is based on a guess.
+  - This information is editable. you can change it as you wish.
 
-![StopNBlock popup](docs/imgs/StopNBlock.jpg)
+- For using it, you supply you own Gemini key from [Google AI Studio](https://aistudio.google.com/api-keys).
 
-For developers, see [Developer notes](docs/Development.md).
+- The prompt text sent to Gemini contains only the blocked advertisement info.
 
-Development follows the gitflow methodology: feature branches are made from `develop`, and `develop` is merged into `main` for releases.
+- Google reviewers and improvement processes see only anonymous data stripped of the Gemini API key and of any personal identification info.
 
-See the [UnLicense](docs/UnLicense.md) document for this app's unrestrictive license donated to the common domain.
+- See [Gemini privacy statement](https://ai.google.dev/gemini-api/docs/logs-policy).
+
+### ExcelJS for exporting to a spreadsheet
+  
+- ExcelJS package is open source with an MIT license. It too is free to use, copy, modify, or distribute, with proper notification.
+
+### Screenshots
+
+ ![StopNBlock UI](./pkg/delivery/imgs/screenshots/screenshot640.png)
+
+![Blocked ads list](./pkg/delivery/imgs/screenshots/list-screenshot-example-1280x800.png)
+
+### Further notes
+
+For developers, see [Developer notes](docs/dev/Development.md).
+
+Development follows the GitFlow methodology: feature branches are made from `develop`, and `develop` is merged into `main` for releases.
+
+See the [UnLicense](docs/dev/UnLicense.md) document for this app's unrestricted license donated to the common domain.
