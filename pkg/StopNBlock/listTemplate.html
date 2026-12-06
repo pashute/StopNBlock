@@ -50,6 +50,7 @@
       <input type="checkbox" id="lock" checked> Locked
     </label>
     <button id="deleteSelected" disabled>Delete selected</button>
+    <button id="exportButton" title="Export to a .xlsx worksheet">Export</button>
     <span class="count" id="count"></span>
   </div>
   <div class="wrap">
@@ -61,6 +62,10 @@
   <div class="status" id="status"></div>
   <script src="logger.js"></script>
   <script src="simpDataStore.js"></script>
+  <script src="lib/exceljs.min.js"></script>
+  <script src="exportFolder.js"></script>
+  <script src="exportWorkbook.js"></script>
+  <script src="export.js"></script>
   <script src="listUI.js"></script>
 </body>
 </html>

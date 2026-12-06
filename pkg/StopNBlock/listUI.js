@@ -18,6 +18,7 @@ document.getElementById("version").textContent = `v${globalThis.logger.APP_VERSI
 const lockEl = document.getElementById("lock");
 const lockLabelEl = document.getElementById("lockLabel");
 const deleteButton = document.getElementById("deleteSelected");
+const exportButton = document.getElementById("exportButton");
 const countEl = document.getElementById("count");
 const headEl = document.getElementById("head");
 const bodyEl = document.getElementById("body");
@@ -172,6 +173,8 @@ async function load() {
 }
 
 lockEl.addEventListener("change", updateControls);
+
+exportButton.addEventListener("click", () => runExport(setStatus));
 
 deleteButton.addEventListener("click", async () => {
   if (lockEl.checked || selected.size === 0) return;
