@@ -37,6 +37,7 @@ Package files must not be at the repo root. Do not move or delete package files 
 ## Conventions
 
 - **Dev cycle and task-fix cycle:** see `docs/dev/DevelopmentCycle.md` and `docs/dev/TaskfixCycle.md`.
+- **Shell commands:** run PowerShell and Bash commands one at a time, one per tool call. Do not chain them with `&&`, `;` or long pipes. Simple commands get permission, and each command stays visible for review.
 - **Testing is manual** by the developer. No automated tests unless asked.
 - **Done markers:** `[v]` for done; `[skipped]` or `[failed]` otherwise.
 - **Commit format:** `[#<version>](https://github.com/pashute/StopNBlock/issues/<n>): <n>. <branch title> :: <task> :: <short description>`. End with `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`.
