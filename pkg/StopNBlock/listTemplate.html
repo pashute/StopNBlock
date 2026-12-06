@@ -20,6 +20,7 @@
     .lock { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
     .lock input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
     .count { color: var(--muted); }
+    .version { color: var(--muted); font-size: 12px; font-weight: 400; }
     button { padding: 7px 14px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
     button:disabled { background: var(--disabled); color: #f5f5f5; cursor: not-allowed; }
     .wrap { max-height: calc(100vh - 130px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
@@ -43,7 +44,7 @@
   </style>
 </head>
 <body>
-  <h1>Blocked ads</h1>
+  <h1>Blocked ads <span class="version" id="version">v?</span></h1>
   <div class="bar">
     <label class="lock" id="lockLabel" title="Enable deletion">
       <input type="checkbox" id="lock" checked> Locked
@@ -58,6 +59,7 @@
     </table>
   </div>
   <div class="status" id="status"></div>
+  <script src="logger.js"></script>
   <script src="simpDataStore.js"></script>
   <script src="listUI.js"></script>
 </body>

@@ -23,7 +23,7 @@ const folderLineEl = document.getElementById("folderLine");
 const changeFolderButton = document.getElementById("changeFolder");
 
 listButton.addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("ListUI.html") });
+  chrome.tabs.create({ url: chrome.runtime.getURL("listTemplate.html") });
 });
 
 function setStatus(text) {

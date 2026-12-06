@@ -1,5 +1,5 @@
 // simpDataStore: the blocked-ads records, kept in chrome.storage.local under "blockRecords".
-// Loaded as a classic script: popup.html, ListUI.html, and importScripts() in background.js.
+// Loaded as a classic script: popup.html, listTemplate.html, and importScripts() in background.js.
 //
 // A record: { id, key, ts, advertiser, location, site, headline, summary, suspected, duplicates }
 //   suspected:  comma-separated keywords from the AI (or edited by the user), "" when none.

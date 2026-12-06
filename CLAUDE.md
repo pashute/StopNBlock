@@ -28,7 +28,7 @@ Package files must not be at the repo root. Do not move or delete package files 
 ## Files (in `pkg/StopNBlock/`)
 
 - `manifest.json`: MV3. Permissions `scripting`, `storage`. Host permissions `*://*.youtube.com/*` and `https://generativelanguage.googleapis.com/*`.
-- `background.js`, `content.js`, `popup.js`, `popup.html`, `listUI.js`, `ListUI.html`: runtime and UI.
+- `background.js`, `content.js`, `popup.js`, `popup.html`, `listUI.js`, `listTemplate.html`: runtime and UI.
 - `aiAssess.js`: Gemini call. Returns advertiser, location, site, headline, summary and suspected keywords. Keyword list and meanings come from `keywords.yaml`.
 - `simpDataStore.js`: local record storage.
 - `exportFolder.js`, `exportWorkbook.js`: Excel export.
