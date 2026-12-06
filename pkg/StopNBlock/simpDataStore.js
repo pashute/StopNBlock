@@ -1,7 +1,8 @@
 // simpDataStore: the blocked-ads records, kept in chrome.storage.local under "blockRecords".
-// Loaded as a classic script: popup.html, ListUI.html, and importScripts() in background.js.
+// Loaded as a classic script: popup.html, listTemplate.html, and importScripts() in background.js.
 //
-// A record: { id, key, ts, advertiser, location, site, headline, summary, comment, duplicates }
+// A record: { id, key, ts, advertiser, location, site, headline, summary, suspected, duplicates }
+//   suspected:  comma-separated keywords from the AI (or edited by the user), "" when none.
 //   key:        SHA-256 hex of "advertiser|site|headline". The same key means the same ad.
 //   ts:         timestamp in 5 bytes, as 10 hex characters:
 //               byte 1: year - 2000
@@ -60,7 +61,7 @@
       site: fields.site ?? null,
       headline: fields.headline ?? null,
       summary: fields.summary ?? null,
-      comment: "",
+      suspected: "",
       duplicates: 1
     };
   }
@@ -178,11 +179,12 @@
     return true;
   }
 
-  async function updateComment(id, comment) {
+  // Sets the suspected keywords (AI result, or the text the user edited in the list).
+  async function updateSuspected(id, suspected) {
     const records = await readRecords();
     const record = records.find((r) => r.id === id);
     if (!record) return false;
-    record.comment = comment;
+    record.suspected = suspected;
     await writeRecords(records);
     return true;
   }
@@ -191,5 +193,5 @@
     await writeRecords([]);
   }
 
-  globalThis.simpDataStore = { add, get, search, remove, updateSummary, updateComment, clear, formatTs, toDate };
+  globalThis.simpDataStore = { add, get, search, remove, updateSummary, updateSuspected, clear, formatTs, toDate };
 })();

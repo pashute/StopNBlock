@@ -1,13 +1,15 @@
+<img src="icons/icon_stopnblock.png" align="left" width="64" alt="StopNBlock icon">
+
 # StopNBlock - Stop and block ads upon request
 
-While watching a YouTube ad that you wish to avoid, just click StopNBlock or press `Ctrl+Shift+Q` to quit the ad. 
+While watching a YouTube ad that seems inappropriate, offensive, disturbing or with dubious value, just click StopNBlock or press `Ctrl+Shift+Q`.
 
-It stops the video, opens the Google My Ad Center and runs through the block-request procedure. 
+It stops the video, opens the Google My Ad Center and runs through the block-request procedure.
 
 - It does nothing automatically, only on your initiative during a running ad.
 - It serves as a one-click accessibility shortcut for Google's My Ad Center on YouTube, helping users quickly access and submit feedback on ads that seem offensive or disturbing.
 - It is totally open source. See the [StopNBlock repo on github](https://github.com/pashute/StopNBlock).
-- It is distributed with UnLicense - to the public domain, with no warranty but also no restrictions to use copy or modify. See the [UnLicense](../docs/UnLicense.md) document.
+- It is distributed with UnLicense - to the public domain, with no warranty but also no restrictions to use copy or modify. See the [UnLicense](LICENSE) document.
 - For any questions contact [the developer (@pashute)](mailto:pashute@gmail.com)
 
 
@@ -21,7 +23,7 @@ Note: Chrome shortcuts can be changed at `chrome://extensions/shortcuts`.
 
 ### Access Permissions
 
-The need for access permission to `youtube`, `myadcenter`, and to `adsettings` is solely for interacting with ad center according to the user's request, while following Google's restrictions. No information is recovered stored or changed by this add-on app. No advertisements are bypassed or any other action other than requesting the Google Ad Center interface upon the user's request. 
+The need for access permission to `youtube`, is solely for interacting with ad center according to the user's request, while following Google's restrictions. No information is recovered stored or changed by this add-on app. No advertisements are bypassed or any other action taken other than requesting the Google Ad Center interface upon the user's request.
 
 
 ## Third-party software
@@ -30,7 +32,7 @@ The need for access permission to `youtube`, `myadcenter`, and to `adsettings` i
 
 ## Developer notes:
 
-- See [Developer Notes](../docs/Development.md) to understand how the program works, and its features.
+- See [Developer Notes](https://github.com/pashute/StopNBlock/blob/main/docs/dev/Development.md) to understand how the program works, and its features.
 
 
 

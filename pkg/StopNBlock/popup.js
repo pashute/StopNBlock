@@ -23,7 +23,7 @@ const folderLineEl = document.getElementById("folderLine");
 const changeFolderButton = document.getElementById("changeFolder");
 
 listButton.addEventListener("click", () => {
-  chrome.tabs.create({ url: chrome.runtime.getURL("ListUI.html") });
+  chrome.tabs.create({ url: chrome.runtime.getURL("listTemplate.html") });
 });
 
 function setStatus(text) {
@@ -44,29 +44,20 @@ changeFolderButton.addEventListener("click", async () => {
 
 // Export...: the save dialog opens straight from this click. It starts in the export folder if one
 // is set. The file is overwritten with all records.
-exportButton.addEventListener("click", async () => {
-  try {
-    const folder = await exportFolder.load();
-    const handle = await showSaveFilePicker({
-      suggestedName: "StopNBlock.xlsx",
-      startIn: folder ?? "documents",
-      types: [{
-        description: "Excel workbook",
-        accept: { "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] }
-      }]
-    });
-    const { buffer, count } = await exportWorkbook.build();
-    const writable = await handle.createWritable(); // a new write replaces the whole file
-    await writable.write(buffer);
-    await writable.close();
-    setStatus(`Saved ${count} record(s) to ${handle.name}.`);
-  } catch (error) {
-    if (error.name !== "AbortError") setStatus(`Export failed: ${error.message}`);
-  }
-});
+exportButton.addEventListener("click", () => runExport(setStatus));
 
 versionEl.textContent = `v${APP_VERSION}`;
-// log("DEBUG", `[popup] ${APP_NAME} v${APP_VERSION} opened`);
+
+// Check: these hosts were removed from the manifest, so none of them may be granted.
+const REMOVED_ORIGINS = ["*://adsettings.google.com/*", "*://adssettings.google.com/*", "*://myadcenter.google.com/*"];
+async function checkRemovedOrigins() {
+  for (const origin of REMOVED_ORIGINS) {
+    if (await chrome.permissions.contains({ origins: [origin] })) {
+      log("WARN", `Removed permission is still granted: ${origin}`);
+    }
+  }
+}
+void checkRemovedOrigins().catch((error) => setStatus(`Error: ${error.message}`));
 
 async function showShortcut() {
   const commands = await chrome.commands.getAll();
@@ -130,7 +121,6 @@ startButton.addEventListener("click", async () => {
       setStatus("No active tab found.");
       return;
     }
-    // log("DEBUG", `[popup] start pressed on tab ${tab.id}`);
     await chrome.runtime.sendMessage({ source: "stopnblock", type: "start", tabId: tab.id });
     setStatus("Started. Check the YouTube tab's console (F12) for progress.");
   } catch (error) {
