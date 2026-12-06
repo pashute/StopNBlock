@@ -1,4 +1,4 @@
-// The blocked-ads list in its own tab (ListUI.html). Sortable columns, an editable suspected field per record,
+// The blocked-ads list in its own tab (listTemplate.html). Sortable columns, an editable suspected field per record,
 // and deletion of selected records. Deletion is off while the lock is on.
 // Records come from simpDataStore; the first view sorts by date, so the last entries are at the bottom.
 
@@ -13,9 +13,12 @@ const COLUMNS = [
   { key: "duplicates", title: "Repeats" }
 ];
 
+document.getElementById("version").textContent = `v${globalThis.logger.APP_VERSION}`;
+
 const lockEl = document.getElementById("lock");
 const lockLabelEl = document.getElementById("lockLabel");
 const deleteButton = document.getElementById("deleteSelected");
+const exportButton = document.getElementById("exportButton");
 const countEl = document.getElementById("count");
 const headEl = document.getElementById("head");
 const bodyEl = document.getElementById("body");
@@ -170,6 +173,8 @@ async function load() {
 }
 
 lockEl.addEventListener("change", updateControls);
+
+exportButton.addEventListener("click", () => runExport(setStatus));
 
 deleteButton.addEventListener("click", async () => {
   if (lockEl.checked || selected.size === 0) return;

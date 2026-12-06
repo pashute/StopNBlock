@@ -1,3 +1,5 @@
+<img src="icons/icon_stopnblock.png" align="left" width="64" alt="StopNBlock icon">
+
 # StopNBlock - Stop and block ads upon request
 
 While watching a YouTube ad that seems inappropriate, offensive, disturbing or with dubious value, just click StopNBlock or press `Ctrl+Shift+Q`.

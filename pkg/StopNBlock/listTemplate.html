@@ -20,6 +20,10 @@
     .lock { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
     .lock input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
     .count { color: var(--muted); }
+    .version { color: var(--muted); font-size: 12px; font-weight: 400; }
+    #exportButton { margin-left: auto; }
+    button.neutral { background: var(--head); color: var(--fg); border: 1px solid var(--line); }
+    button.neutral:hover { background: var(--hover); }
     button { padding: 7px 14px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
     button:disabled { background: var(--disabled); color: #f5f5f5; cursor: not-allowed; }
     .wrap { max-height: calc(100vh - 130px); overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
@@ -43,13 +47,14 @@
   </style>
 </head>
 <body>
-  <h1>Blocked ads</h1>
+  <h1>Blocked ads <span class="version" id="version">v?</span></h1>
   <div class="bar">
     <label class="lock" id="lockLabel" title="Enable deletion">
       <input type="checkbox" id="lock" checked> Locked
     </label>
     <button id="deleteSelected" disabled>Delete selected</button>
     <span class="count" id="count"></span>
+    <button id="exportButton" class="neutral" title="Export to a .xlsx worksheet"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 5.5h13M1.5 9.5h13M6 1.5v13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Export...</button>
   </div>
   <div class="wrap">
     <table>
@@ -58,7 +63,12 @@
     </table>
   </div>
   <div class="status" id="status"></div>
+  <script src="logger.js"></script>
   <script src="simpDataStore.js"></script>
+  <script src="lib/exceljs.min.js"></script>
+  <script src="exportFolder.js"></script>
+  <script src="exportWorkbook.js"></script>
+  <script src="export.js"></script>
   <script src="listUI.js"></script>
 </body>
 </html>

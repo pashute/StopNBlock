@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StopNBlock",
-  "version": "1.10.19.0",
-  "description": "Stop and request block of YouTube ads. Keeps a list of each blocked ad with its advertiser and site.",
+  "version": "1.12.0.0",
+  "description": "Stop YouTube ad playback and request Google to block the ad from appearing again for you. Keeps a list of each blocked ad with its advertiser, site, and an optional AI generated note with possible reasons for requesting the block.",
   "icons": {
     "16": "icons/icon_stopnblock_16.png",
     "48": "icons/icon_stopnblock_48.png",
@@ -29,7 +29,7 @@
         "default": "Ctrl+Shift+Q",
         "mac": "MacCtrl+Shift+Q"
       },
-      "description": "Stop and request block of current ad"
+      "description": "Stop ad video and request block of current ad"
     }
   }
 }

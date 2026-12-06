@@ -28,7 +28,7 @@ Package files must not be at the repo root. Do not move or delete package files 
 ## Files (in `pkg/StopNBlock/`)
 
 - `manifest.json`: MV3. Permissions `scripting`, `storage`. Host permissions `*://*.youtube.com/*` and `https://generativelanguage.googleapis.com/*`.
-- `background.js`, `content.js`, `popup.js`, `popup.html`, `listUI.js`, `ListUI.html`: runtime and UI.
+- `background.js`, `content.js`, `popup.js`, `popup.html`, `listUI.js`, `listTemplate.html`: runtime and UI.
 - `aiAssess.js`: Gemini call. Returns advertiser, location, site, headline, summary and suspected keywords. Keyword list and meanings come from `keywords.yaml`.
 - `simpDataStore.js`: local record storage.
 - `exportFolder.js`, `exportWorkbook.js`: Excel export.
@@ -37,6 +37,7 @@ Package files must not be at the repo root. Do not move or delete package files 
 ## Conventions
 
 - **Dev cycle and task-fix cycle:** see `docs/dev/DevelopmentCycle.md` and `docs/dev/TaskfixCycle.md`.
+- **Shell commands:** run PowerShell and Bash commands one at a time, one per tool call. Do not chain them with `&&`, `;` or long pipes. Simple commands get permission, and each command stays visible for review.
 - **Testing is manual** by the developer. No automated tests unless asked.
 - **Done markers:** `[v]` for done; `[skipped]` or `[failed]` otherwise.
 - **Commit format:** `[#<version>](https://github.com/pashute/StopNBlock/issues/<n>): <n>. <branch title> :: <task> :: <short description>`. End with `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`.
