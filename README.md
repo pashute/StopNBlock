@@ -2,6 +2,7 @@
 
 # StopNBlock
 
+<img src="./pkg/delivery/imgs/screenshots/screenshot640.png" align="right" width="350" alt="StopNBlock UI" />
 StopNBlock stops a YouTube ad you find inappropriate, offensive,  disturbing, or of dubious value, and sends it to Google's My Ad Center for blocking, with one click or by typing `Ctrl+Shift+Q`.
 
 <table width="100%">
